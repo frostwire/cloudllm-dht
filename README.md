@@ -1,4 +1,4 @@
-# cloudllm_dht
+# frostwire-dht
 
 The BitTorrent Mainline DHT as a **sans-IO Rust library**, ported from
 [libtorrent](https://github.com/arvidn/libtorrent)'s Kademlia implementation
@@ -21,9 +21,9 @@ injectable clock and RNG; a thin tokio UDP driver sits on top behind the
 With the `tokio-driver` feature the whole DHT is one async handle:
 
 ```rust,ignore
-use cloudllm_dht::driver::DhtHandle;
-use cloudllm_dht::settings::DhtSettings;
-use cloudllm_dht::bencode::Entry;
+use frostwire_dht::driver::DhtHandle;
+use frostwire_dht::settings::DhtSettings;
+use frostwire_dht::bencode::Entry;
 use std::time::Duration;
 
 #[tokio::main]
@@ -32,7 +32,7 @@ async fn main() -> std::io::Result<()> {
     dht.bootstrap(&["router.bittorrent.com:6881", "dht.libtorrent.org:25401"]).await?;
 
     // BEP 5: who has this torrent?
-    let ih = cloudllm_dht::Sha1Hash::from_hex("08ada5a7a6183aae1e09d831df6748d566095a10").unwrap();
+    let ih = frostwire_dht::Sha1Hash::from_hex("08ada5a7a6183aae1e09d831df6748d566095a10").unwrap();
     let peers = dht.lookup_peers(ih, Duration::from_secs(10)).await;
     println!("{} peers", peers.len());
 
@@ -77,12 +77,12 @@ libtorrent source file and test case to its Rust module and says what is done.
 
 ## Engineering
 
-[![ci](https://github.com/CloudLLM-ai/cloudllm-dht/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/CloudLLM-ai/cloudllm-dht/actions/workflows/ci.yml)
-[![audit](https://github.com/CloudLLM-ai/cloudllm-dht/actions/workflows/audit.yml/badge.svg?branch=master)](https://github.com/CloudLLM-ai/cloudllm-dht/actions/workflows/audit.yml)
-[![fuzz](https://github.com/CloudLLM-ai/cloudllm-dht/actions/workflows/fuzz.yml/badge.svg?branch=master)](https://github.com/CloudLLM-ai/cloudllm-dht/actions/workflows/fuzz.yml)
-[![bench](https://github.com/CloudLLM-ai/cloudllm-dht/actions/workflows/bench.yml/badge.svg?branch=master)](https://github.com/CloudLLM-ai/cloudllm-dht/actions/workflows/bench.yml)
-[![soak](https://github.com/CloudLLM-ai/cloudllm-dht/actions/workflows/soak.yml/badge.svg?branch=master)](https://github.com/CloudLLM-ai/cloudllm-dht/actions/workflows/soak.yml)
-[![security](https://github.com/CloudLLM-ai/cloudllm-dht/actions/workflows/security.yml/badge.svg?branch=master)](https://github.com/CloudLLM-ai/cloudllm-dht/actions/workflows/security.yml)
+[![ci](https://github.com/frostwire/frostwire-dht/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/frostwire/frostwire-dht/actions/workflows/ci.yml)
+[![audit](https://github.com/frostwire/frostwire-dht/actions/workflows/audit.yml/badge.svg?branch=master)](https://github.com/frostwire/frostwire-dht/actions/workflows/audit.yml)
+[![fuzz](https://github.com/frostwire/frostwire-dht/actions/workflows/fuzz.yml/badge.svg?branch=master)](https://github.com/frostwire/frostwire-dht/actions/workflows/fuzz.yml)
+[![bench](https://github.com/frostwire/frostwire-dht/actions/workflows/bench.yml/badge.svg?branch=master)](https://github.com/frostwire/frostwire-dht/actions/workflows/bench.yml)
+[![soak](https://github.com/frostwire/frostwire-dht/actions/workflows/soak.yml/badge.svg?branch=master)](https://github.com/frostwire/frostwire-dht/actions/workflows/soak.yml)
+[![security](https://github.com/frostwire/frostwire-dht/actions/workflows/security.yml/badge.svg?branch=master)](https://github.com/frostwire/frostwire-dht/actions/workflows/security.yml)
 [![coverage gate](https://img.shields.io/badge/coverage%20gate-%E2%89%A590%25-brightgreen)](docs/ENGINEERING.md#coverage)
 
 The crate follows the house standards in [skills/](skills/): `make ci`

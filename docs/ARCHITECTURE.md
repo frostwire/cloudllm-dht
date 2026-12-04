@@ -1,6 +1,6 @@
-# cloudllm_dht architecture
+# frostwire_dht architecture
 
-`cloudllm_dht` is a Rust port of libtorrent RC_2_1's Kademlia DHT
+`frostwire_dht` is a Rust port of libtorrent RC_2_1's Kademlia DHT
 (`src/kademlia`, `include/libtorrent/kademlia`) as a standalone crate. This
 document records the decisions that shape every module and why. The
 work-package split and the per-file status are in [PORTING.md](PORTING.md).

@@ -1,6 +1,6 @@
 # Engineering pipeline
 
-How cloudllm_dht is built, tested, audited and measured, and how to reproduce
+How frostwire_dht is built, tested, audited and measured, and how to reproduce
 every CI job on your own machine. The layout is meant to be copied to the other
 CloudLLM-ai Rust crates: the workflow files are thin, the logic is in the
 `Makefile` and in `scripts/`, and this page is the manual.

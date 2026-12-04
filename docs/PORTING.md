@@ -16,7 +16,7 @@ documented, tested), `todo`, `n/a` (no Rust counterpart, with the reason).
 * Tests live in `tests/` (never `#[cfg(test)]` in `src/`). Port libtorrent's
   test cases faithfully under snake_case names, each with a doc comment
   naming the original `TEST_CASE`. Any bug found gets a regression test.
-* Use `cloudllm_dht::testing` (the `mock_socket`/`msg_args` port) so tests
+* Use `frostwire_dht::testing` (the `mock_socket`/`msg_args` port) so tests
   read like `test_dht.cpp`; extend it in a *new* file if you need more, so
   work packages do not conflict in `src/testing.rs`.
 * Everything untrusted-input-facing gets a fuzz target (WP2: reply parsing
