@@ -17,7 +17,7 @@ use crate::bencode::{Entry, Node, NodeKind};
 /// # Examples
 ///
 /// ```
-/// use cloudllm_dht::settings::DhtSettings;
+/// use frostwire_dht::settings::DhtSettings;
 ///
 /// let s = DhtSettings::default();
 /// assert_eq!(s.search_branching, 5);

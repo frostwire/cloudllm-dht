@@ -9,7 +9,7 @@
 //! * the lenient decode agrees with the strict one on success and failure.
 #![no_main]
 
-use cloudllm_dht::bencode::{decode, decode_lenient, Entry};
+use frostwire_dht::bencode::{decode, decode_lenient, Entry};
 use libfuzzer_sys::fuzz_target;
 
 fuzz_target!(|data: &[u8]| {

@@ -3,9 +3,9 @@
 //! accessors. Callers build and print these constantly, so what they show in
 //! logs (and what they never show) is part of the contract.
 
-use cloudllm_dht::bencode::Entry;
-use cloudllm_dht::types::{PublicKey, SecretKey, Signature};
-use cloudllm_dht::Sha1Hash;
+use frostwire_dht::bencode::Entry;
+use frostwire_dht::types::{PublicKey, SecretKey, Signature};
+use frostwire_dht::Sha1Hash;
 
 /// Keys and signatures print their bytes in lowercase hex; the secret key
 /// prints nothing of itself, so it cannot leak into a log.

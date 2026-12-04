@@ -141,7 +141,7 @@ doc: ## Generate project documentation using cargo doc --release
 	RUSTDOCFLAGS="-D warnings" ${CARGO_CMD} doc --release --all-features --no-deps --locked
 
 # Publish to crates.io
-publish: ## Publish cloudllm_dht to crates.io
+publish: ## Publish frostwire-dht to crates.io
 	${CARGO_CMD} publish
 
 # Dry-run publish to crates.io

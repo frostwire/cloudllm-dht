@@ -75,7 +75,7 @@ const INFOHASHES_SAMPLE_COUNT_MAX: i32 = 20;
 /// # Examples
 ///
 /// ```
-/// use cloudllm_dht::storage::StorageCounters;
+/// use frostwire_dht::storage::StorageCounters;
 /// assert_eq!(StorageCounters::default().peers, 0);
 /// ```
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
@@ -304,10 +304,10 @@ fn pick_least_important<T>(
 /// # Examples
 ///
 /// ```
-/// use cloudllm_dht::bencode::Entry;
-/// use cloudllm_dht::settings::DhtSettings;
-/// use cloudllm_dht::storage::{DefaultStorage, DhtStorage};
-/// use cloudllm_dht::Sha1Hash;
+/// use frostwire_dht::bencode::Entry;
+/// use frostwire_dht::settings::DhtSettings;
+/// use frostwire_dht::storage::{DefaultStorage, DhtStorage};
+/// use frostwire_dht::Sha1Hash;
 ///
 /// let mut s = DefaultStorage::with_system(&DhtSettings::default());
 /// let ih = Sha1Hash::of(b"a torrent");

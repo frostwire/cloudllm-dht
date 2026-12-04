@@ -109,7 +109,7 @@ pub type IpFilter = Arc<dyn Fn(IpAddr) -> bool + Send + Sync>;
 /// # Examples
 ///
 /// ```
-/// use cloudllm_dht::routing_table::IpSet;
+/// use frostwire_dht::routing_table::IpSet;
 ///
 /// let mut s = IpSet::default();
 /// let a = "1.2.3.4".parse().unwrap();
@@ -205,7 +205,7 @@ pub enum AddNodeStatus {
 /// # Examples
 ///
 /// ```
-/// use cloudllm_dht::routing_table::FindNodeOptions;
+/// use frostwire_dht::routing_table::FindNodeOptions;
 ///
 /// let o = FindNodeOptions::NONE | FindNodeOptions::INCLUDE_FAILED;
 /// assert!(o.contains(FindNodeOptions::INCLUDE_FAILED));
@@ -311,7 +311,7 @@ struct Location {
 /// # Examples
 ///
 /// ```
-/// use cloudllm_dht::routing_table::compare_ip_cidr;
+/// use frostwire_dht::routing_table::compare_ip_cidr;
 ///
 /// let a = "10.255.255.0".parse().unwrap();
 /// let b = "10.255.255.255".parse().unwrap();
@@ -336,8 +336,8 @@ pub fn compare_ip_cidr(lhs: IpAddr, rhs: IpAddr) -> bool {
 /// # Examples
 ///
 /// ```
-/// use cloudllm_dht::node_entry::NodeEntry;
-/// use cloudllm_dht::routing_table::mostly_verified_nodes;
+/// use frostwire_dht::node_entry::NodeEntry;
+/// use frostwire_dht::routing_table::mostly_verified_nodes;
 ///
 /// assert!(mostly_verified_nodes(&[]));
 /// let mut n = NodeEntry::unknown_id("1.2.3.4:5".parse().unwrap());
@@ -371,8 +371,8 @@ pub fn mostly_verified_nodes(bucket: &[NodeEntry]) -> bool {
 /// # Examples
 ///
 /// ```
-/// use cloudllm_dht::routing_table::classify_prefix;
-/// use cloudllm_dht::testing::to_hash;
+/// use frostwire_dht::routing_table::classify_prefix;
+/// use frostwire_dht::testing::to_hash;
 ///
 /// let id = to_hash("acdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdc");
 /// // 0xac = 1010 1100: the last bucket looks at the top three bits.
@@ -410,9 +410,9 @@ pub fn classify_prefix(
 /// # Examples
 ///
 /// ```
-/// use cloudllm_dht::routing_table::all_in_same_bucket;
-/// use cloudllm_dht::node_entry::NodeEntry;
-/// use cloudllm_dht::testing::to_hash;
+/// use frostwire_dht::routing_table::all_in_same_bucket;
+/// use frostwire_dht::node_entry::NodeEntry;
+/// use frostwire_dht::testing::to_hash;
 ///
 /// let ep = "1.2.3.4:5".parse().unwrap();
 /// let mut n = NodeEntry::unknown_id(ep);
@@ -536,11 +536,11 @@ fn same_endpoint(a: &SocketAddr, b: &SocketAddr) -> bool {
 /// # Examples
 ///
 /// ```
-/// use cloudllm_dht::net::Protocol;
-/// use cloudllm_dht::routing_table::{FindNodeOptions, RoutingTable};
-/// use cloudllm_dht::settings::DhtSettings;
-/// use cloudllm_dht::time::Time;
-/// use cloudllm_dht::testing::to_hash;
+/// use frostwire_dht::net::Protocol;
+/// use frostwire_dht::routing_table::{FindNodeOptions, RoutingTable};
+/// use frostwire_dht::settings::DhtSettings;
+/// use frostwire_dht::time::Time;
+/// use frostwire_dht::testing::to_hash;
 ///
 /// let ours = to_hash("3123456789abcdef01232456789abcdef0123456");
 /// let mut table = RoutingTable::new(ours, Protocol::V4, 8, &DhtSettings::default());
@@ -967,10 +967,10 @@ impl RoutingTable {
     /// # Examples
     ///
     /// ```
-    /// use cloudllm_dht::net::Protocol;
-    /// use cloudllm_dht::routing_table::{FindNodeOptions, RoutingTable};
-    /// use cloudllm_dht::settings::DhtSettings;
-    /// use cloudllm_dht::testing::to_hash;
+    /// use frostwire_dht::net::Protocol;
+    /// use frostwire_dht::routing_table::{FindNodeOptions, RoutingTable};
+    /// use frostwire_dht::settings::DhtSettings;
+    /// use frostwire_dht::testing::to_hash;
     ///
     /// let table = RoutingTable::new(to_hash("0000000000000000000000000000000000000000"), Protocol::V4, 8, &DhtSettings::default());
     /// assert!(table.find_node(&to_hash("ffffffffffffffffffffffffffffffffffffffff"), FindNodeOptions::NONE, 0).is_empty());
@@ -1080,11 +1080,11 @@ impl RoutingTable {
     /// # Examples
     ///
     /// ```
-    /// use cloudllm_dht::net::Protocol;
-    /// use cloudllm_dht::routing_table::RoutingTable;
-    /// use cloudllm_dht::settings::DhtSettings;
-    /// use cloudllm_dht::time::Time;
-    /// use cloudllm_dht::testing::to_hash;
+    /// use frostwire_dht::net::Protocol;
+    /// use frostwire_dht::routing_table::RoutingTable;
+    /// use frostwire_dht::settings::DhtSettings;
+    /// use frostwire_dht::time::Time;
+    /// use frostwire_dht::testing::to_hash;
     ///
     /// let mut t = RoutingTable::new(to_hash("0000000000000000000000000000000000000000"), Protocol::V4, 8, &DhtSettings::default());
     /// let id = to_hash("8000000000000000000000000000000000000001");

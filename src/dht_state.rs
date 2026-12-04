@@ -39,8 +39,8 @@ pub type NodeIds = Vec<(IpAddr, NodeId)>;
 /// # Examples
 ///
 /// ```
-/// use cloudllm_dht::dht_state::DhtState;
-/// use cloudllm_dht::Sha1Hash;
+/// use frostwire_dht::dht_state::DhtState;
+/// use frostwire_dht::Sha1Hash;
 ///
 /// let mut s = DhtState::default();
 /// s.nids.push(("1.1.1.1".parse().unwrap(), Sha1Hash::MAX));
@@ -97,8 +97,8 @@ impl DhtState {
 /// # Examples
 ///
 /// ```
-/// use cloudllm_dht::bencode::decode;
-/// use cloudllm_dht::dht_state::extract_node_ids;
+/// use frostwire_dht::bencode::decode;
+/// use frostwire_dht::dht_state::extract_node_ids;
 ///
 /// let old = decode(b"d7:node-id20:aaaaaaaaaaaaaaaaaaaae").unwrap();
 /// let ids = extract_node_ids(&old, "node-id");
@@ -144,8 +144,8 @@ fn parse_node_id_entry(s: &[u8]) -> Option<(IpAddr, NodeId)> {
 /// # Examples
 ///
 /// ```
-/// use cloudllm_dht::bencode::decode;
-/// use cloudllm_dht::dht_state::read_dht_state;
+/// use frostwire_dht::bencode::decode;
+/// use frostwire_dht::dht_state::read_dht_state;
 ///
 /// let node = decode(b"le").unwrap();
 /// assert_eq!(read_dht_state(&node), Default::default());
@@ -187,7 +187,7 @@ fn save_nodes(nodes: &[SocketAddr]) -> Entry {
 /// # Examples
 ///
 /// ```
-/// use cloudllm_dht::dht_state::{save_dht_state, DhtState};
+/// use frostwire_dht::dht_state::{save_dht_state, DhtState};
 ///
 /// assert_eq!(save_dht_state(&DhtState::default()).encode(), b"d7:node-idlee".to_vec());
 /// ```

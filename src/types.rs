@@ -47,17 +47,20 @@ macro_rules! byte_newtype {
 
 byte_newtype!(
     /// A 32-byte Ed25519 public key (libtorrent `dht::public_key`).
-    PublicKey, 32
+    PublicKey,
+    32
 );
 byte_newtype!(
     /// A 64-byte Ed25519 signature (libtorrent `dht::signature`).
-    Signature, 64
+    Signature,
+    64
 );
 byte_newtype!(
     /// A 64-byte expanded Ed25519 secret key (libtorrent `dht::secret_key`).
     ///
     /// Its `Debug` output is redacted so keys do not leak into logs.
-    SecretKey, 64
+    SecretKey,
+    64
 );
 
 impl fmt::Debug for PublicKey {
@@ -91,7 +94,7 @@ impl fmt::Debug for SecretKey {
 /// # Examples
 ///
 /// ```
-/// use cloudllm_dht::types::SequenceNumber;
+/// use frostwire_dht::types::SequenceNumber;
 ///
 /// let s = SequenceNumber(4);
 /// assert!(s.next() > s);

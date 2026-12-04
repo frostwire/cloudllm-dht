@@ -5,10 +5,10 @@
 use std::net::IpAddr;
 use std::time::Duration;
 
-use cloudllm_dht::dos_blocker::{DosBlocker, DosDecision, NUM_BAN_NODES};
-use cloudllm_dht::rng::TestRng;
-use cloudllm_dht::testing::rand_v4;
-use cloudllm_dht::time::Time;
+use frostwire_dht::dos_blocker::{DosBlocker, DosDecision, NUM_BAN_NODES};
+use frostwire_dht::rng::TestRng;
+use frostwire_dht::testing::rand_v4;
+use frostwire_dht::time::Time;
 
 fn ip(s: &str) -> IpAddr {
     s.parse().unwrap()

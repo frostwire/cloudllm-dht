@@ -19,11 +19,11 @@
 use std::net::SocketAddr;
 use std::time::Duration;
 
-use cloudllm_dht::bencode::{decode, NodeKind};
-use cloudllm_dht::rng::TestRng;
-use cloudllm_dht::settings::DhtSettings;
-use cloudllm_dht::time::Time;
-use cloudllm_dht::tracker::Dht;
+use frostwire_dht::bencode::{decode, NodeKind};
+use frostwire_dht::rng::TestRng;
+use frostwire_dht::settings::DhtSettings;
+use frostwire_dht::time::Time;
+use frostwire_dht::tracker::Dht;
 use libfuzzer_sys::fuzz_target;
 
 fn check_outgoing(payload: &[u8], query_t: Option<&[u8]>) {

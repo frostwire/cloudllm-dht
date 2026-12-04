@@ -17,14 +17,14 @@
 use std::sync::Arc;
 use std::time::Duration;
 
-use cloudllm_dht::bencode::Entry;
-use cloudllm_dht::driver::DhtHandle;
-use cloudllm_dht::ed25519::{create_keypair, create_seed};
-use cloudllm_dht::item::Item;
-use cloudllm_dht::rng::SystemRng;
-use cloudllm_dht::settings::DhtSettings;
-use cloudllm_dht::types::SequenceNumber;
-use cloudllm_dht::Sha1Hash;
+use frostwire_dht::bencode::Entry;
+use frostwire_dht::driver::DhtHandle;
+use frostwire_dht::ed25519::{create_keypair, create_seed};
+use frostwire_dht::item::Item;
+use frostwire_dht::rng::SystemRng;
+use frostwire_dht::settings::DhtSettings;
+use frostwire_dht::types::SequenceNumber;
+use frostwire_dht::Sha1Hash;
 
 /// The public bootstrap nodes.
 const ROUTERS: [&str; 4] = [
@@ -72,14 +72,14 @@ async fn live_bootstrap_and_get_peers() {
 async fn live_bep44_roundtrip() {
     let dht = joined().await;
 
-    let v = Entry::from(format!("cloudllm_dht live test {}", std::process::id()));
+    let v = Entry::from(format!("frostwire_dht live test {}", std::process::id()));
     let (target, acks) = dht.put_immutable(v.clone()).await.expect("put finished");
     println!("immutable put {target} acknowledged by {acks} nodes");
     assert!(acks > 0, "no node accepted the immutable put");
     assert_eq!(dht.get_immutable(target).await, Ok(Some(v)));
 
     let (pk, sk) = create_keypair(&create_seed(&mut SystemRng));
-    let salt = b"cloudllm_dht";
+    let salt = b"frostwire_dht";
     let cb = Arc::new(move |i: &mut Item| {
         let seq = SequenceNumber(i.seq().0 + 1);
         *i = Item::signed(Entry::from("live mutable"), salt, seq, &pk, &sk).expect("small item");

@@ -1,5 +1,5 @@
 [package]
-name = "cloudllm_dht-fuzz"
+name = "frostwire-dht-fuzz"
 version = "0.0.0"
 publish = false
 edition = "2021"
@@ -10,7 +10,7 @@ cargo-fuzz = true
 [dependencies]
 libfuzzer-sys = "0.4"
 arbitrary = { version = "1", features = ["derive"] }
-cloudllm_dht = { path = ".." }
+frostwire-dht = { path = ".." }
 
 # Its own workspace: keeps the fuzz crate out of the parent package's builds,
 # clippy runs, MSRV check and published tarball.

@@ -50,8 +50,8 @@ pub fn compare_ref(n1: &NodeId, n2: &NodeId, reference: &NodeId) -> bool {
 /// # Examples
 ///
 /// ```
-/// use cloudllm_dht::node_id::distance_exp;
-/// use cloudllm_dht::Sha1Hash;
+/// use frostwire_dht::node_id::distance_exp;
+/// use frostwire_dht::Sha1Hash;
 ///
 /// let a = Sha1Hash::MAX;
 /// assert_eq!(distance_exp(&a, &Sha1Hash::MIN), 159);
@@ -83,8 +83,8 @@ pub fn min_distance_exp(n1: &NodeId, ids: &[NodeId]) -> i32 {
 /// # Examples
 ///
 /// ```
-/// use cloudllm_dht::node_id::{generate_id_impl, verify_id};
-/// use cloudllm_dht::rng::TestRng;
+/// use frostwire_dht::node_id::{generate_id_impl, verify_id};
+/// use frostwire_dht::rng::TestRng;
 ///
 /// let ip = "124.31.75.21".parse().unwrap();
 /// let id = generate_id_impl(ip, 1, &mut TestRng::new(1));
@@ -159,8 +159,8 @@ pub fn generate_random_id(rng: &mut dyn Rng) -> NodeId {
 /// # Examples
 ///
 /// ```
-/// use cloudllm_dht::node_id::IdSecret;
-/// use cloudllm_dht::rng::TestRng;
+/// use frostwire_dht::node_id::IdSecret;
+/// use frostwire_dht::rng::TestRng;
 ///
 /// let mut rng = TestRng::new(9);
 /// let secret = IdSecret::new(&mut rng);
@@ -233,7 +233,7 @@ pub fn matching_prefix(nid: &NodeId, mask: u8, prefix: u8, offset: usize) -> boo
 /// # Examples
 ///
 /// ```
-/// use cloudllm_dht::node_id::generate_prefix_mask;
+/// use frostwire_dht::node_id::generate_prefix_mask;
 /// assert_eq!(
 ///     generate_prefix_mask(11).to_string(),
 ///     "ffe0000000000000000000000000000000000000"

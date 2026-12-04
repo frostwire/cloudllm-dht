@@ -6,8 +6,8 @@
 //! unchanged (the loader normalizes, so `load(save(load(x))) == load(x)`).
 #![no_main]
 
-use cloudllm_dht::bencode::decode;
-use cloudllm_dht::dht_state::{extract_node_ids, read_dht_state, save_dht_state, DhtState};
+use frostwire_dht::bencode::decode;
+use frostwire_dht::dht_state::{extract_node_ids, read_dht_state, save_dht_state, DhtState};
 use libfuzzer_sys::fuzz_target;
 
 fuzz_target!(|data: &[u8]| {

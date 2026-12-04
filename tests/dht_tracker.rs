@@ -4,10 +4,10 @@
 
 use std::time::Duration;
 
-use cloudllm_dht::testing::addr4;
-use cloudllm_dht::time::Time;
-use cloudllm_dht::tracker::prefilter::{is_dark_internet, plausible_dht_datagram};
-use cloudllm_dht::tracker::quota::SendQuota;
+use frostwire_dht::testing::addr4;
+use frostwire_dht::time::Time;
+use frostwire_dht::tracker::prefilter::{is_dark_internet, plausible_dht_datagram};
+use frostwire_dht::tracker::quota::SendQuota;
 
 fn t(ms: u64) -> Time {
     Time::ZERO + Duration::from_millis(ms)
@@ -157,14 +157,14 @@ fn test_rate_limit_accrue_limit() {
 /// answered.
 #[test]
 fn test_dht_tracker_ip_filter() {
-    use cloudllm_dht::settings::DhtSettings;
-    use cloudllm_dht::testing::ep;
-    use cloudllm_dht::tracker::Dht;
+    use frostwire_dht::settings::DhtSettings;
+    use frostwire_dht::testing::ep;
+    use frostwire_dht::tracker::Dht;
     use std::sync::Arc;
 
     let now = t(1_000_000);
     let mut dht = Dht::builder(DhtSettings::default())
-        .rng(Box::new(cloudllm_dht::rng::TestRng::new(1)))
+        .rng(Box::new(frostwire_dht::rng::TestRng::new(1)))
         .build();
     dht.set_ip_filter(Some(Arc::new(|ip| ip == addr4("4.4.4.4"))));
     let sock = dht.add_socket(ep("10.0.0.1", 6881), None, now);

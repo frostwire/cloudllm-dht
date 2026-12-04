@@ -9,12 +9,12 @@
 #![no_main]
 
 use arbitrary::Arbitrary;
-use cloudllm_dht::bencode::decode;
-use cloudllm_dht::ed25519::create_keypair;
-use cloudllm_dht::item::{
+use frostwire_dht::bencode::decode;
+use frostwire_dht::ed25519::create_keypair;
+use frostwire_dht::item::{
     sign_mutable_item, signing_payload, verify_mutable_item, Item, MAX_PAYLOAD_SIZE, MAX_SALT_SIZE,
 };
-use cloudllm_dht::types::{PublicKey, SequenceNumber, Signature};
+use frostwire_dht::types::{PublicKey, SequenceNumber, Signature};
 use libfuzzer_sys::fuzz_target;
 
 #[derive(Arbitrary, Debug)]

@@ -145,7 +145,7 @@ pub struct Decoded<'a> {
 /// # Examples
 ///
 /// ```
-/// use cloudllm_dht::bencode::decode;
+/// use frostwire_dht::bencode::decode;
 ///
 /// let node = decode(b"d1:ai1e1:b3:fooe").unwrap();
 /// assert_eq!(node.dict_find_int_value(b"a", 0), 1);
@@ -463,7 +463,7 @@ fn check_integer(buf: &[u8], mut p: usize) -> (usize, Option<BdecodeError>) {
 /// # Examples
 ///
 /// ```
-/// use cloudllm_dht::bencode::bdecode::parse_int;
+/// use frostwire_dht::bencode::bdecode::parse_int;
 ///
 /// let mut v = 0;
 /// let (stop, err) = parse_int(b"1234567890e", 0, 11, b'e', &mut v);
@@ -721,7 +721,7 @@ impl<'a> Node<'a> {
     /// # Examples
     ///
     /// ```
-    /// use cloudllm_dht::bencode::decode;
+    /// use frostwire_dht::bencode::decode;
     ///
     /// let e = decode(b"d2:bai1e2:aai2ee").unwrap();
     /// assert_eq!(e.has_soft_error(), Some("unsorted dictionary key"));

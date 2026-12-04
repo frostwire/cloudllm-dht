@@ -6,11 +6,11 @@
 use std::net::SocketAddr;
 use std::time::Duration;
 
-use cloudllm_dht::node_entry::{NodeEntry, NEVER_PINGED, RTT_UNKNOWN};
-use cloudllm_dht::node_id::generate_id_impl;
-use cloudllm_dht::rng::TestRng;
-use cloudllm_dht::time::Time;
-use cloudllm_dht::Sha1Hash;
+use frostwire_dht::node_entry::{NodeEntry, NEVER_PINGED, RTT_UNKNOWN};
+use frostwire_dht::node_id::generate_id_impl;
+use frostwire_dht::rng::TestRng;
+use frostwire_dht::time::Time;
+use frostwire_dht::Sha1Hash;
 
 fn ep() -> SocketAddr {
     "4.4.4.4:6881".parse().unwrap()

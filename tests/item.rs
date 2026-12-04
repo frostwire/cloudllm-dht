@@ -3,13 +3,13 @@
 //! (RC_2_1, `86d573f2631b0162d3cca5e257217eaf530fdcba`), plus coverage of
 //! the signing payload, `Item` and the bounds this port tightens.
 
-use cloudllm_dht::bencode::{decode, Entry};
-use cloudllm_dht::item::{
+use frostwire_dht::bencode::{decode, Entry};
+use frostwire_dht::item::{
     immutable_item_target_id, item_target_id, sign_mutable_item, signing_payload,
     verify_mutable_item, Item, ItemError, MAX_PAYLOAD_SIZE, MAX_SALT_SIZE, MAX_VALUE_SIZE,
 };
-use cloudllm_dht::testing::test_keypair;
-use cloudllm_dht::types::{SequenceNumber, Signature};
+use frostwire_dht::testing::test_keypair;
+use frostwire_dht::types::{SequenceNumber, Signature};
 
 const CONTENT: &[u8] = b"12:Hello World!";
 
@@ -115,7 +115,7 @@ fn test_verify_rejects_payload_longer_than_buffer() {
     assert!(!verify_mutable_item(&v, b"", seq, &pk, &sig));
     // a signature over exactly the truncated prefix does not rescue a longer v
     let prefix = signing_payload(&v, b"", seq)[..MAX_PAYLOAD_SIZE].to_vec();
-    let sig_prefix = cloudllm_dht::ed25519::sign(&prefix, &pk, &sk);
+    let sig_prefix = frostwire_dht::ed25519::sign(&prefix, &pk, &sk);
     assert!(!verify_mutable_item(&v, b"", seq, &pk, &sig_prefix));
     // the largest BEP 44 item (1000-byte v, 64-byte salt) fits comfortably
     let v = vec![b'b'; MAX_VALUE_SIZE];
@@ -171,7 +171,7 @@ fn test_verify_binds_every_component() {
     assert!(!verify_mutable_item(CONTENT, b"t", seq, &pk, &sig));
     assert!(!verify_mutable_item(CONTENT, b"", seq, &pk, &sig));
     assert!(!verify_mutable_item(CONTENT, b"s", seq.next(), &pk, &sig));
-    let (other, _) = cloudllm_dht::ed25519::create_keypair(&[8; 32]);
+    let (other, _) = frostwire_dht::ed25519::create_keypair(&[8; 32]);
     assert!(!verify_mutable_item(CONTENT, b"s", seq, &other, &sig));
     let mut bad = sig.0;
     bad[10] ^= 1;

@@ -5,12 +5,12 @@
 
 use std::collections::BTreeSet;
 
-use cloudllm_dht::bencode::decode;
-use cloudllm_dht::net::{
+use frostwire_dht::bencode::decode;
+use frostwire_dht::net::{
     is_link_local, is_local, read_endpoint, read_endpoint_list, read_node_endpoint, read_nodes,
     write_endpoint, write_nodes, write_nodes_entry, NodeEndpoint, Protocol,
 };
-use cloudllm_dht::testing::{addr4, addr6, ep, to_hash, write_peers};
+use frostwire_dht::testing::{addr4, addr6, ep, to_hash, write_peers};
 
 /// IPv4 and IPv6 endpoints roundtrip through the compact form.
 #[test]

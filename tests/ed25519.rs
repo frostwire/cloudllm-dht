@@ -3,12 +3,12 @@
 //! checks against `ed25519-dalek`, which stands in for "another
 //! implementation" (libtorrent itself cannot be called from here).
 
-use cloudllm_dht::ed25519::{
+use frostwire_dht::ed25519::{
     add_scalar_public, add_scalar_secret, create_keypair, create_seed, key_exchange, sign, verify,
 };
-use cloudllm_dht::rng::{Rng, SystemRng, TestRng};
-use cloudllm_dht::testing::{hex, test_keypair};
-use cloudllm_dht::types::{PublicKey, SecretKey, Signature};
+use frostwire_dht::rng::{Rng, SystemRng, TestRng};
+use frostwire_dht::testing::{hex, test_keypair};
+use frostwire_dht::types::{PublicKey, SecretKey, Signature};
 
 use curve25519_dalek::scalar::Scalar;
 use ed25519_dalek::hazmat::{raw_sign, ExpandedSecretKey};

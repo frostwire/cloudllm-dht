@@ -43,14 +43,14 @@ use std::process::Command;
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
-use cloudllm_dht::announce_flags::AnnounceFlags;
-use cloudllm_dht::bencode::Entry;
-use cloudllm_dht::ed25519::create_keypair;
-use cloudllm_dht::events::{Event, OpId};
-use cloudllm_dht::item::{immutable_item_target_id, Item};
-use cloudllm_dht::rng::{Rng, TestRng};
-use cloudllm_dht::types::{PublicKey, SecretKey, SequenceNumber};
-use cloudllm_dht::Sha1Hash;
+use frostwire_dht::announce_flags::AnnounceFlags;
+use frostwire_dht::bencode::Entry;
+use frostwire_dht::ed25519::create_keypair;
+use frostwire_dht::events::{Event, OpId};
+use frostwire_dht::item::{immutable_item_target_id, Item};
+use frostwire_dht::rng::{Rng, TestRng};
+use frostwire_dht::types::{PublicKey, SecretKey, SequenceNumber};
+use frostwire_dht::Sha1Hash;
 use sim_support::{build_network, net_node, net_settings, SimNet};
 
 /// Simulated time per round.

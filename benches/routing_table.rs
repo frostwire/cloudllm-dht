@@ -9,14 +9,14 @@ use std::hint::black_box;
 use std::net::{IpAddr, Ipv4Addr, SocketAddr};
 use std::time::Duration;
 
-use cloudllm_dht::net::Protocol;
-use cloudllm_dht::node_id::{generate_id_impl, generate_random_id};
-use cloudllm_dht::rng::{Rng, TestRng};
-use cloudllm_dht::routing_table::{classify_prefix, FindNodeOptions, RoutingTable};
-use cloudllm_dht::settings::DhtSettings;
-use cloudllm_dht::time::Time;
-use cloudllm_dht::Sha1Hash;
 use criterion::{criterion_group, criterion_main, BatchSize, Criterion};
+use frostwire_dht::net::Protocol;
+use frostwire_dht::node_id::{generate_id_impl, generate_random_id};
+use frostwire_dht::rng::{Rng, TestRng};
+use frostwire_dht::routing_table::{classify_prefix, FindNodeOptions, RoutingTable};
+use frostwire_dht::settings::DhtSettings;
+use frostwire_dht::time::Time;
+use frostwire_dht::Sha1Hash;
 
 /// `n` distinct (ID, endpoint) pairs with BEP 42 valid IDs.
 fn contacts(rng: &mut TestRng, n: usize) -> Vec<(Sha1Hash, SocketAddr)> {

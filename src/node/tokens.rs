@@ -42,9 +42,9 @@ pub const WRITE_TOKEN_SIZE: usize = 4;
 /// # Examples
 ///
 /// ```
-/// use cloudllm_dht::node::tokens::WriteTokens;
-/// use cloudllm_dht::rng::TestRng;
-/// use cloudllm_dht::Sha1Hash;
+/// use frostwire_dht::node::tokens::WriteTokens;
+/// use frostwire_dht::rng::TestRng;
+/// use frostwire_dht::Sha1Hash;
 ///
 /// let mut rng = TestRng::new(1);
 /// let mut tokens = WriteTokens::new(&mut rng);

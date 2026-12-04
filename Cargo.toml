@@ -1,12 +1,12 @@
 [package]
-name = "cloudllm_dht"
+name = "frostwire-dht"
 version = "0.1.0"
 edition = "2021"
 description = "Mainline DHT (BEP 5, 32, 33, 42, 43, 44, 51) as a sans-IO Rust library, ported from libtorrent's Kademlia implementation."
 license = "BSD-3-Clause"
-repository = "https://github.com/CloudLLM-ai/cloudllm-dht"
-homepage = "https://github.com/CloudLLM-ai/cloudllm-dht"
-documentation = "https://docs.rs/cloudllm_dht"
+repository = "https://github.com/frostwire/frostwire-dht"
+homepage = "https://github.com/frostwire/frostwire-dht"
+documentation = "https://docs.rs/frostwire-dht"
 readme = "README.md"
 keywords = ["dht", "kademlia", "bittorrent", "p2p", "bep44"]
 categories = ["network-programming", "algorithms"]

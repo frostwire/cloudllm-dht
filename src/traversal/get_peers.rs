@@ -230,8 +230,8 @@ impl GetPeers {
 /// # Examples
 ///
 /// ```
-/// use cloudllm_dht::traversal::get_peers::obfuscate;
-/// use cloudllm_dht::Sha1Hash;
+/// use frostwire_dht::traversal::get_peers::obfuscate;
+/// use frostwire_dht::Sha1Hash;
 ///
 /// let target = Sha1Hash([0xff; 20]);
 /// let node = Sha1Hash([0xff; 20]); // shares everything: nothing hidden

@@ -8,15 +8,15 @@ mod sim_support;
 use std::net::SocketAddr;
 use std::time::Duration;
 
-use cloudllm_dht::announce_flags::AnnounceFlags;
-use cloudllm_dht::bencode::{decode, Entry};
-use cloudllm_dht::dht_state::DhtState;
-use cloudllm_dht::events::{Event, OpId};
-use cloudllm_dht::rng::{Rng, TestRng};
-use cloudllm_dht::testing::{ep, rand_v4, rand_v6};
-use cloudllm_dht::time::Time;
-use cloudllm_dht::tracker::{Dht, SocketId};
-use cloudllm_dht::Sha1Hash;
+use frostwire_dht::announce_flags::AnnounceFlags;
+use frostwire_dht::bencode::{decode, Entry};
+use frostwire_dht::dht_state::DhtState;
+use frostwire_dht::events::{Event, OpId};
+use frostwire_dht::rng::{Rng, TestRng};
+use frostwire_dht::testing::{ep, rand_v4, rand_v6};
+use frostwire_dht::time::Time;
+use frostwire_dht::tracker::{Dht, SocketId};
+use frostwire_dht::Sha1Hash;
 use sim_support::{build_network, net_settings, SimNet};
 
 /// The session under test of the `setup_swarm` tests: a dual-stack tracker
@@ -35,7 +35,7 @@ fn session(
         nodes6: routers6.to_vec(),
         ..DhtState::default()
     };
-    let storage = cloudllm_dht::storage::DefaultStorage::new(
+    let storage = frostwire_dht::storage::DefaultStorage::new(
         &net_settings(),
         Box::new(sim.clock.clone()),
         Box::new(TestRng::new(seed + 1)),
@@ -243,7 +243,7 @@ fn test_sim_dht_dual_stack_immutable_item() {
     sim.run_for(Duration::from_secs(2));
     let now = sim.now();
     let value = Entry::from("immutable item");
-    let target = cloudllm_dht::item::immutable_item_target_id(&value.encode());
+    let target = frostwire_dht::item::immutable_item_target_id(&value.encode());
     let put = sim.peers[me].dht.put_immutable_item(value.clone(), now);
     sim.poke(me);
     sim.run_for(Duration::from_secs(2));
@@ -271,9 +271,9 @@ fn test_sim_dht_dual_stack_immutable_item() {
 /// `GetItemDone` returns it.
 #[test]
 fn test_sim_dht_dual_stack_mutable_item() {
-    use cloudllm_dht::ed25519::create_keypair;
-    use cloudllm_dht::item::Item;
-    use cloudllm_dht::types::SequenceNumber;
+    use frostwire_dht::ed25519::create_keypair;
+    use frostwire_dht::item::Item;
+    use frostwire_dht::types::SequenceNumber;
     use std::sync::atomic::{AtomicUsize, Ordering};
     use std::sync::Arc;
 
@@ -337,9 +337,9 @@ fn test_sim_dht_dual_stack_mutable_item() {
 /// a put of that key running meanwhile steals neither.
 #[test]
 fn test_sim_dht_concurrent_same_target_operations() {
-    use cloudllm_dht::ed25519::create_keypair;
-    use cloudllm_dht::item::Item;
-    use cloudllm_dht::types::SequenceNumber;
+    use frostwire_dht::ed25519::create_keypair;
+    use frostwire_dht::item::Item;
+    use frostwire_dht::types::SequenceNumber;
     use std::sync::Arc;
 
     let mut sim = SimNet::new(6);
@@ -347,7 +347,7 @@ fn test_sim_dht_concurrent_same_target_operations() {
     let (me, _) = session(&mut sim, &routers4, &[], 600);
     sim.run_for(Duration::from_secs(2));
     let value = Entry::from("shared value");
-    let target = cloudllm_dht::item::immutable_item_target_id(&value.encode());
+    let target = frostwire_dht::item::immutable_item_target_id(&value.encode());
     let now = sim.now();
     sim.peers[me].dht.put_immutable_item(value.clone(), now);
     sim.poke(me);
@@ -643,9 +643,9 @@ fn test_sim_dht_node_listed_at_own_address_does_not_stall_operations() {
 /// each data callback seeing the sequence number the previous one wrote.
 #[test]
 fn test_sim_dht_queued_puts_of_one_slot_all_complete_in_order() {
-    use cloudllm_dht::ed25519::create_keypair;
-    use cloudllm_dht::item::Item;
-    use cloudllm_dht::types::SequenceNumber;
+    use frostwire_dht::ed25519::create_keypair;
+    use frostwire_dht::item::Item;
+    use frostwire_dht::types::SequenceNumber;
     use std::sync::atomic::{AtomicI64, Ordering};
     use std::sync::Arc;
 
@@ -693,9 +693,9 @@ fn test_sim_dht_queued_puts_of_one_slot_all_complete_in_order() {
 /// the node's own ID.
 #[test]
 fn test_sim_dht_lookups_never_query_ourselves() {
-    use cloudllm_dht::ed25519::create_keypair;
-    use cloudllm_dht::item::Item;
-    use cloudllm_dht::types::SequenceNumber;
+    use frostwire_dht::ed25519::create_keypair;
+    use frostwire_dht::item::Item;
+    use frostwire_dht::types::SequenceNumber;
     use std::sync::Arc;
 
     let mut sim = SimNet::new(10);
@@ -781,9 +781,9 @@ fn stalled_dht() -> (Dht, Time) {
 /// waiting ones are rejected at once, each ending exactly once.
 #[test]
 fn test_sim_dht_put_queue_is_bounded() {
-    use cloudllm_dht::ed25519::create_keypair;
-    use cloudllm_dht::item::Item;
-    use cloudllm_dht::tracker::ops::MAX_QUEUED_PUTS_PER_SLOT;
+    use frostwire_dht::ed25519::create_keypair;
+    use frostwire_dht::item::Item;
+    use frostwire_dht::tracker::ops::MAX_QUEUED_PUTS_PER_SLOT;
     use std::sync::Arc;
 
     let (mut dht, now) = stalled_dht();
@@ -797,7 +797,7 @@ fn test_sim_dht_put_queue_is_bounded() {
         .iter()
         .filter_map(|e| match e {
             Event::OperationRejected { op, reason } => {
-                assert_eq!(*reason, cloudllm_dht::events::RejectReason::QueueFull);
+                assert_eq!(*reason, frostwire_dht::events::RejectReason::QueueFull);
                 Some(*op)
             }
             _ => None,
@@ -832,7 +832,7 @@ fn test_sim_dht_put_queue_is_bounded() {
 /// same way.
 #[test]
 fn test_sim_dht_sample_and_target_queues_are_bounded() {
-    use cloudllm_dht::tracker::ops::{MAX_OPERATIONS_PER_TARGET, MAX_QUEUED_SAMPLES_PER_ENDPOINT};
+    use frostwire_dht::tracker::ops::{MAX_OPERATIONS_PER_TARGET, MAX_QUEUED_SAMPLES_PER_ENDPOINT};
     let (mut dht, now) = stalled_dht();
     let target = ep("40.1.1.1", 1);
     let samples: Vec<OpId> = (0..MAX_QUEUED_SAMPLES_PER_ENDPOINT + 5)
@@ -860,7 +860,7 @@ fn test_sim_dht_sample_and_target_queues_are_bounded() {
 /// The overall limit on operations in flight.
 #[test]
 fn test_sim_dht_total_operations_are_bounded() {
-    use cloudllm_dht::tracker::ops::MAX_OPERATIONS_IN_FLIGHT;
+    use frostwire_dht::tracker::ops::MAX_OPERATIONS_IN_FLIGHT;
     let (mut dht, now) = stalled_dht();
     let mut ping = Entry::dict();
     ping.set("q", "ping");

@@ -193,7 +193,7 @@ pub enum RejectReason {
     /// A bounded queue is full: too many operations in flight overall, too
     /// many queued puts for one slot or samples for one endpoint, or too
     /// many operations sharing one target. See the constants in
-    /// `cloudllm_dht::tracker::ops`.
+    /// `frostwire_dht::tracker::ops`.
     QueueFull,
 }
 

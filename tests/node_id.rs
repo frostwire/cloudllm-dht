@@ -3,13 +3,13 @@
 //! `86d573f2631b0162d3cca5e257217eaf530fdcba`), BSD-3-Clause, Copyright
 //! Arvid Norberg and contributors, plus the BEP 42 reference vectors.
 
-use cloudllm_dht::node_id::{
+use frostwire_dht::node_id::{
     compare_ref, distance, distance_exp, generate_id, generate_id_impl, generate_prefix_mask,
     generate_random_id, matching_prefix, min_distance_exp, verify_id, IdSecret, NodeId,
 };
-use cloudllm_dht::rng::TestRng;
-use cloudllm_dht::testing::{addr4, addr6, rand_v4, to_hash};
-use cloudllm_dht::Sha1Hash;
+use frostwire_dht::rng::TestRng;
+use frostwire_dht::testing::{addr4, addr6, rand_v4, to_hash};
+use frostwire_dht::Sha1Hash;
 
 /// TEST_CASE `node_id_testing`: a secret ID verifies until it is tampered
 /// with, and `make_id_secret` on a random ID works the same way.

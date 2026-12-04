@@ -71,8 +71,8 @@ impl BanEntry {
 /// # Examples
 ///
 /// ```
-/// use cloudllm_dht::dos_blocker::DosBlocker;
-/// use cloudllm_dht::time::Time;
+/// use frostwire_dht::dos_blocker::DosBlocker;
+/// use frostwire_dht::time::Time;
 /// use std::time::Duration;
 ///
 /// let mut b = DosBlocker::new(); // 5 packets/s, 5 minute block
@@ -160,8 +160,8 @@ impl DosBlocker {
     /// # Examples
     ///
     /// ```
-    /// use cloudllm_dht::dos_blocker::{DosBlocker, DosDecision};
-    /// use cloudllm_dht::time::Time;
+    /// use frostwire_dht::dos_blocker::{DosBlocker, DosDecision};
+    /// use frostwire_dht::time::Time;
     ///
     /// let mut b = DosBlocker::new();
     /// let ip = "1.2.3.4".parse().unwrap();

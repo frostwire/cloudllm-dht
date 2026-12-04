@@ -1,4 +1,4 @@
-# cargo-deny policy for cloudllm_dht. Run locally with `make deny`; CI runs the
+# cargo-deny policy for frostwire_dht. Run locally with `make deny`; CI runs the
 # same command in .github/workflows/audit.yml. docs/ENGINEERING.md explains
 # every section and how to change it.
 

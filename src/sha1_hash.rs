@@ -24,7 +24,7 @@ pub const HASH_LEN: usize = 20;
 /// # Examples
 ///
 /// ```
-/// use cloudllm_dht::Sha1Hash;
+/// use frostwire_dht::Sha1Hash;
 ///
 /// let a: Sha1Hash = "0000000000000000000000000000000000000002".parse().unwrap();
 /// let b: Sha1Hash = "0000000000000000000000000000000000000004".parse().unwrap();
@@ -101,7 +101,7 @@ impl Sha1Hash {
     /// # Examples
     ///
     /// ```
-    /// use cloudllm_dht::Sha1Hash;
+    /// use frostwire_dht::Sha1Hash;
     /// let h = Sha1Hash::from_hex("00ff000000000000000000000000000000000001").unwrap();
     /// assert_eq!(h.shl(4).to_string(), "0ff0000000000000000000000000000000000010");
     /// ```

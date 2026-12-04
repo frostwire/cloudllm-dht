@@ -7,23 +7,23 @@ mod common;
 use std::collections::BTreeSet;
 use std::net::{IpAddr, SocketAddr};
 
-use cloudllm_dht::announce_flags::AnnounceFlags;
-use cloudllm_dht::bencode::{Entry, NodeKind};
-use cloudllm_dht::ctx::NodeCtx;
-use cloudllm_dht::events::Event;
-use cloudllm_dht::msg::{verify_message, KeyDesc, KeyFlags};
-use cloudllm_dht::net::{write_nodes, Protocol};
-use cloudllm_dht::node_id::{compare_ref, NodeId};
-use cloudllm_dht::observer::{ObserverFlags, ObserverId};
-use cloudllm_dht::rng::Rng;
-use cloudllm_dht::testing::{ep, rand_v4, rand_v6, to_hash, Encoded, MsgArgs};
-use cloudllm_dht::traversal::algorithm::{add_entry, base_done, set_id, Plain, MAX_RESULTS};
-use cloudllm_dht::traversal::direct_request::direct_request;
-use cloudllm_dht::traversal::get_peers::announce;
-use cloudllm_dht::traversal::refresh::bootstrap;
-use cloudllm_dht::traversal::sample_infohashes::sample_infohashes;
-use cloudllm_dht::traversal::Traversal;
-use cloudllm_dht::Sha1Hash;
+use frostwire_dht::announce_flags::AnnounceFlags;
+use frostwire_dht::bencode::{Entry, NodeKind};
+use frostwire_dht::ctx::NodeCtx;
+use frostwire_dht::events::Event;
+use frostwire_dht::msg::{verify_message, KeyDesc, KeyFlags};
+use frostwire_dht::net::{write_nodes, Protocol};
+use frostwire_dht::node_id::{compare_ref, NodeId};
+use frostwire_dht::observer::{ObserverFlags, ObserverId};
+use frostwire_dht::rng::Rng;
+use frostwire_dht::testing::{ep, rand_v4, rand_v6, to_hash, Encoded, MsgArgs};
+use frostwire_dht::traversal::algorithm::{add_entry, base_done, set_id, Plain, MAX_RESULTS};
+use frostwire_dht::traversal::direct_request::direct_request;
+use frostwire_dht::traversal::get_peers::announce;
+use frostwire_dht::traversal::refresh::bootstrap;
+use frostwire_dht::traversal::sample_infohashes::sample_infohashes;
+use frostwire_dht::traversal::Traversal;
+use frostwire_dht::Sha1Hash;
 
 use common::World;
 
@@ -604,12 +604,12 @@ fn lookup_world(nodes: u8) -> (World, Vec<(NodeId, SocketAddr)>) {
 
 fn start_get_peers(w: &mut World, target: NodeId, flags: AnnounceFlags) {
     w.run(|ctx, trs| {
-        let t = cloudllm_dht::traversal::get_peers::get_peers(ctx, target, flags);
+        let t = frostwire_dht::traversal::get_peers::get_peers(ctx, target, flags);
         trs.spawn(ctx, t);
     });
 }
 
-fn status(w: &mut World) -> Vec<cloudllm_dht::traversal::LookupStatus> {
+fn status(w: &mut World) -> Vec<frostwire_dht::traversal::LookupStatus> {
     w.run(|ctx, trs| trs.status(ctx))
 }
 
@@ -768,7 +768,7 @@ fn test_ip_filter_blocks_discovered_nodes() {
     let packed = write_nodes([(&node_id(9), &blocked), (&node_id(10), &allowed)]);
     w.sock.clear();
     let blocked_ip = blocked.ip();
-    let resp = cloudllm_dht::testing::build_response(
+    let resp = frostwire_dht::testing::build_response(
         request.get("t").and_then(Entry::as_bytes).unwrap(),
         &MsgArgs::new().nid(&nodes[0].0).nodes(&packed),
         &mut w.rng,
@@ -791,8 +791,8 @@ fn test_get_peers_reads_the_compact_peer_form() {
     let p1 = ep("1.2.3.4", 1000);
     let p2 = ep("5.6.7.8", 2000);
     let mut packed = Vec::new();
-    cloudllm_dht::net::write_endpoint(&p1, &mut packed);
-    cloudllm_dht::net::write_endpoint(&p2, &mut packed);
+    frostwire_dht::net::write_endpoint(&p1, &mut packed);
+    frostwire_dht::net::write_endpoint(&p2, &mut packed);
     packed.push(0xee); // a stray byte is ignored
     let mut a = MsgArgs::new().nid(&nodes[0].0);
     a.a.set("values", Entry::List(vec![Entry::Str(packed)]));
@@ -819,7 +819,7 @@ fn test_get_peers_tolerates_odd_values() {
     let request = w.sock.sent[0].1.clone();
     let good = ep("9.9.9.9", 99);
     let mut b = Vec::new();
-    cloudllm_dht::net::write_endpoint(&good, &mut b);
+    frostwire_dht::net::write_endpoint(&good, &mut b);
     let mut a = MsgArgs::new().nid(&nodes[0].0);
     a.a.set(
         "values",
@@ -1365,7 +1365,7 @@ fn test_direct_dht_request_error_response() {
 /// differing bit is the first hidden one.
 #[test]
 fn test_obfuscate_reveals_exactly_shared_prefix_plus_three_bits() {
-    use cloudllm_dht::traversal::get_peers::obfuscate;
+    use frostwire_dht::traversal::get_peers::obfuscate;
     let target = to_hash("a5c3000000000000000000000000000000000001");
     let mut inverse = target;
     for b in &mut inverse.0 {
@@ -1399,7 +1399,7 @@ fn test_shutdown_aborts_outstanding_requests() {
     // a detached ping too
     w.run(|ctx, _| {
         ctx.invoke_detached(
-            cloudllm_dht::observer::ObserverKind::Ping,
+            frostwire_dht::observer::ObserverKind::Ping,
             Sha1Hash([0x44; 20]),
             ep("9.9.9.9", 9),
             Entry::dict(),

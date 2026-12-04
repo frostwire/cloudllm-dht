@@ -12,13 +12,13 @@ use std::net::{IpAddr, Ipv4Addr, Ipv6Addr, SocketAddr};
 use std::time::Duration;
 
 use arbitrary::Arbitrary;
-use cloudllm_dht::bencode::Entry;
-use cloudllm_dht::rng::TestRng;
-use cloudllm_dht::settings::DhtSettings;
-use cloudllm_dht::storage::{DefaultStorage, DhtStorage};
-use cloudllm_dht::time::{Clock, ManualClock};
-use cloudllm_dht::types::{PublicKey, SequenceNumber, Signature};
-use cloudllm_dht::Sha1Hash;
+use frostwire_dht::bencode::Entry;
+use frostwire_dht::rng::TestRng;
+use frostwire_dht::settings::DhtSettings;
+use frostwire_dht::storage::{DefaultStorage, DhtStorage};
+use frostwire_dht::time::{Clock, ManualClock};
+use frostwire_dht::types::{PublicKey, SequenceNumber, Signature};
+use frostwire_dht::Sha1Hash;
 use libfuzzer_sys::fuzz_target;
 
 const KEYS: u8 = 6;

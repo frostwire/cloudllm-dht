@@ -154,10 +154,10 @@ pub struct Node {
 /// # Examples
 ///
 /// ```
-/// use cloudllm_dht::node::calculate_node_id;
-/// use cloudllm_dht::node_id::verify_id;
-/// use cloudllm_dht::rng::TestRng;
-/// use cloudllm_dht::Sha1Hash;
+/// use frostwire_dht::node::calculate_node_id;
+/// use frostwire_dht::node_id::verify_id;
+/// use frostwire_dht::rng::TestRng;
+/// use frostwire_dht::Sha1Hash;
 ///
 /// let mut rng = TestRng::new(1);
 /// let ip = "124.31.75.21".parse().unwrap();

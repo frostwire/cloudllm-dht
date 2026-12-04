@@ -75,7 +75,7 @@ pub enum ItemError {
 /// # Examples
 ///
 /// ```
-/// use cloudllm_dht::item::immutable_item_target_id;
+/// use frostwire_dht::item::immutable_item_target_id;
 ///
 /// // BEP 44 / libtorrent test vector 3.
 /// assert_eq!(
@@ -95,8 +95,8 @@ pub fn immutable_item_target_id(v: &[u8]) -> Sha1Hash {
 /// # Examples
 ///
 /// ```
-/// use cloudllm_dht::item::item_target_id;
-/// use cloudllm_dht::testing::test_keypair;
+/// use frostwire_dht::item::item_target_id;
+/// use frostwire_dht::testing::test_keypair;
 ///
 /// let (pk, _) = test_keypair();
 /// assert_eq!(
@@ -125,8 +125,8 @@ pub fn item_target_id(salt: &[u8], pk: &PublicKey) -> Sha1Hash {
 /// # Examples
 ///
 /// ```
-/// use cloudllm_dht::item::signing_payload;
-/// use cloudllm_dht::types::SequenceNumber;
+/// use frostwire_dht::item::signing_payload;
+/// use frostwire_dht::types::SequenceNumber;
 ///
 /// assert_eq!(
 ///     signing_payload(b"12:Hello World!", b"foobar", SequenceNumber(1)),
@@ -160,9 +160,9 @@ pub fn signing_payload(v: &[u8], salt: &[u8], seq: SequenceNumber) -> Vec<u8> {
 /// # Examples
 ///
 /// ```
-/// use cloudllm_dht::item::{sign_mutable_item, verify_mutable_item};
-/// use cloudllm_dht::testing::test_keypair;
-/// use cloudllm_dht::types::SequenceNumber;
+/// use frostwire_dht::item::{sign_mutable_item, verify_mutable_item};
+/// use frostwire_dht::testing::test_keypair;
+/// use frostwire_dht::types::SequenceNumber;
 ///
 /// let (pk, sk) = test_keypair();
 /// let seq = SequenceNumber(1);
@@ -202,9 +202,9 @@ pub fn verify_mutable_item(
 /// # Examples
 ///
 /// ```
-/// use cloudllm_dht::item::sign_mutable_item;
-/// use cloudllm_dht::testing::test_keypair;
-/// use cloudllm_dht::types::SequenceNumber;
+/// use frostwire_dht::item::sign_mutable_item;
+/// use frostwire_dht::testing::test_keypair;
+/// use frostwire_dht::types::SequenceNumber;
 ///
 /// let (pk, sk) = test_keypair();
 /// let sig = sign_mutable_item(b"12:Hello World!", b"", SequenceNumber(1), &pk, &sk);
@@ -232,10 +232,10 @@ pub fn sign_mutable_item(
 /// # Examples
 ///
 /// ```
-/// use cloudllm_dht::bencode::Entry;
-/// use cloudllm_dht::item::Item;
-/// use cloudllm_dht::testing::test_keypair;
-/// use cloudllm_dht::types::SequenceNumber;
+/// use frostwire_dht::bencode::Entry;
+/// use frostwire_dht::item::Item;
+/// use frostwire_dht::testing::test_keypair;
+/// use frostwire_dht::types::SequenceNumber;
 ///
 /// let (pk, sk) = test_keypair();
 /// let item = Item::signed(Entry::from("Hello World!"), b"salt", SequenceNumber(7), &pk, &sk)

@@ -73,8 +73,8 @@ fn halves(b: &[u8; 64]) -> (&[u8; 32], &[u8; 32]) {
 /// # Examples
 ///
 /// ```
-/// use cloudllm_dht::ed25519::create_seed;
-/// use cloudllm_dht::rng::SystemRng;
+/// use frostwire_dht::ed25519::create_seed;
+/// use frostwire_dht::rng::SystemRng;
 ///
 /// let a = create_seed(&mut SystemRng);
 /// let b = create_seed(&mut SystemRng);
@@ -97,7 +97,7 @@ pub fn create_seed(rng: &mut dyn Rng) -> Seed {
 /// # Examples
 ///
 /// ```
-/// use cloudllm_dht::ed25519::create_keypair;
+/// use frostwire_dht::ed25519::create_keypair;
 ///
 /// // RFC 8032 test vector 1 (the seed is the "secret key" there).
 /// let seed: [u8; 32] = [
@@ -129,7 +129,7 @@ pub fn create_keypair(seed: &Seed) -> (PublicKey, SecretKey) {
 /// # Examples
 ///
 /// ```
-/// use cloudllm_dht::ed25519::{create_keypair, sign, verify};
+/// use frostwire_dht::ed25519::{create_keypair, sign, verify};
 ///
 /// let (pk, sk) = create_keypair(&[7; 32]);
 /// let sig = sign(b"hello", &pk, &sk);
@@ -162,8 +162,8 @@ pub fn sign(msg: &[u8], pk: &PublicKey, sk: &SecretKey) -> Signature {
 /// # Examples
 ///
 /// ```
-/// use cloudllm_dht::ed25519::{create_keypair, sign, verify};
-/// use cloudllm_dht::types::Signature;
+/// use frostwire_dht::ed25519::{create_keypair, sign, verify};
+/// use frostwire_dht::types::Signature;
 ///
 /// let (pk, sk) = create_keypair(&[1; 32]);
 /// let sig = sign(b"m", &pk, &sk);
@@ -211,7 +211,7 @@ fn scalar_n(scalar: &Seed) -> Scalar {
 /// # Examples
 ///
 /// ```
-/// use cloudllm_dht::ed25519::{add_scalar_public, add_scalar_secret, create_keypair, sign, verify};
+/// use frostwire_dht::ed25519::{add_scalar_public, add_scalar_secret, create_keypair, sign, verify};
 ///
 /// let (pk, sk) = create_keypair(&[3; 32]);
 /// let n = [9u8; 32];
@@ -260,7 +260,7 @@ pub fn add_scalar_secret(sk: &SecretKey, scalar: &Seed) -> SecretKey {
 /// # Examples
 ///
 /// ```
-/// use cloudllm_dht::ed25519::{create_keypair, key_exchange};
+/// use frostwire_dht::ed25519::{create_keypair, key_exchange};
 ///
 /// let (pk_a, sk_a) = create_keypair(&[1; 32]);
 /// let (pk_b, sk_b) = create_keypair(&[2; 32]);

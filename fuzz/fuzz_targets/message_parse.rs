@@ -8,9 +8,9 @@
 //! are consistent (a required key that verified is `Some`).
 #![no_main]
 
-use cloudllm_dht::bencode::{decode, NodeKind};
-use cloudllm_dht::msg::{verify_message, KeyDesc, KeyFlags, Query};
-use cloudllm_dht::net::{read_endpoint_list, read_nodes, write_nodes, Protocol};
+use frostwire_dht::bencode::{decode, NodeKind};
+use frostwire_dht::msg::{verify_message, KeyDesc, KeyFlags, Query};
+use frostwire_dht::net::{read_endpoint_list, read_nodes, write_nodes, Protocol};
 use libfuzzer_sys::fuzz_target;
 
 fuzz_target!(|data: &[u8]| {

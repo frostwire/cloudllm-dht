@@ -55,7 +55,7 @@ pub struct ObserverId {
 /// # Examples
 ///
 /// ```
-/// use cloudllm_dht::observer::ObserverFlags;
+/// use frostwire_dht::observer::ObserverFlags;
 ///
 /// let f = ObserverFlags::QUERIED | ObserverFlags::ALIVE;
 /// assert!(f.contains(ObserverFlags::QUERIED));
@@ -240,9 +240,9 @@ struct Slot {
 /// # Examples
 ///
 /// ```
-/// use cloudllm_dht::observer::{Observer, ObserverKind, Observers, TraversalId};
-/// use cloudllm_dht::time::Time;
-/// use cloudllm_dht::Sha1Hash;
+/// use frostwire_dht::observer::{Observer, ObserverKind, Observers, TraversalId};
+/// use frostwire_dht::time::Time;
+/// use frostwire_dht::Sha1Hash;
 ///
 /// let mut arena = Observers::default();
 /// let o = Observer::new(

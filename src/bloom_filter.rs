@@ -23,8 +23,8 @@ use crate::sha1_hash::{Sha1Hash, HASH_LEN};
 /// # Examples
 ///
 /// ```
-/// use cloudllm_dht::bloom_filter::hash_address;
-/// use cloudllm_dht::Sha1Hash;
+/// use frostwire_dht::bloom_filter::hash_address;
+/// use frostwire_dht::Sha1Hash;
 ///
 /// let ip = "192.0.2.1".parse().unwrap();
 /// assert_eq!(hash_address(ip), Sha1Hash::of(&[192, 0, 2, 1]));
@@ -42,7 +42,7 @@ pub fn hash_address(ip: IpAddr) -> Sha1Hash {
 /// # Examples
 ///
 /// ```
-/// use cloudllm_dht::bloom_filter::count_zero_bits;
+/// use frostwire_dht::bloom_filter::count_zero_bits;
 /// assert_eq!(count_zero_bits(&[0x00, 0xff, 0x0f]), 12);
 /// ```
 #[must_use]
@@ -61,8 +61,8 @@ pub fn count_zero_bits(bits: &[u8]) -> usize {
 /// # Examples
 ///
 /// ```
-/// use cloudllm_dht::bloom_filter::BloomFilter;
-/// use cloudllm_dht::Sha1Hash;
+/// use frostwire_dht::bloom_filter::BloomFilter;
+/// use frostwire_dht::Sha1Hash;
 ///
 /// let mut f = BloomFilter::<256>::new();
 /// let k = Sha1Hash::of(b"1.2.3.4");

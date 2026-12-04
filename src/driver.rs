@@ -14,9 +14,9 @@
 //! # Examples
 //!
 //! ```no_run
-//! use cloudllm_dht::driver::DhtHandle;
-//! use cloudllm_dht::settings::DhtSettings;
-//! use cloudllm_dht::Sha1Hash;
+//! use frostwire_dht::driver::DhtHandle;
+//! use frostwire_dht::settings::DhtSettings;
+//! use frostwire_dht::Sha1Hash;
 //!
 //! # async fn demo() -> std::io::Result<()> {
 //! let dht = DhtHandle::bind(&["0.0.0.0:6881".parse().unwrap()], DhtSettings::default()).await?;
@@ -61,7 +61,7 @@ pub enum OpError {
     Cancelled,
     /// A bounded queue was full: too many operations in flight, too many
     /// queued puts for one slot or samples for one endpoint, or too many
-    /// operations on one target (see `cloudllm_dht::tracker`'s limits).
+    /// operations on one target (see `frostwire_dht::tracker`'s limits).
     /// Nothing was started; retry later.
     #[error("too many operations in flight; the request was rejected")]
     QueueFull,

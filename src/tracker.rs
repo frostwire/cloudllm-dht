@@ -246,8 +246,8 @@ pub type RequestHookFn = dyn FnMut(&str, &Msg<'_, '_>, &mut Entry) -> bool + Sen
 /// # Examples
 ///
 /// ```
-/// use cloudllm_dht::settings::DhtSettings;
-/// use cloudllm_dht::tracker::Dht;
+/// use frostwire_dht::settings::DhtSettings;
+/// use frostwire_dht::tracker::Dht;
 ///
 /// let dht = Dht::builder(DhtSettings::default()).build();
 /// assert_eq!(dht.sockets().count(), 0);
@@ -326,11 +326,11 @@ impl DhtBuilder {
 /// A single IPv4 node answering a ping, without any I/O:
 ///
 /// ```
-/// use cloudllm_dht::bencode::Entry;
-/// use cloudllm_dht::rng::TestRng;
-/// use cloudllm_dht::settings::DhtSettings;
-/// use cloudllm_dht::time::Time;
-/// use cloudllm_dht::tracker::Dht;
+/// use frostwire_dht::bencode::Entry;
+/// use frostwire_dht::rng::TestRng;
+/// use frostwire_dht::settings::DhtSettings;
+/// use frostwire_dht::time::Time;
+/// use frostwire_dht::tracker::Dht;
 /// use std::time::Duration;
 ///
 /// let now = Time::ZERO + Duration::from_secs(100);

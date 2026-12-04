@@ -20,7 +20,7 @@ use std::ops::{BitAnd, BitOr, BitOrAssign, Not};
 /// # Examples
 ///
 /// ```
-/// use cloudllm_dht::announce_flags::AnnounceFlags;
+/// use frostwire_dht::announce_flags::AnnounceFlags;
 ///
 /// let f = AnnounceFlags::SEED | AnnounceFlags::IMPLIED_PORT;
 /// assert!(f.contains(AnnounceFlags::SEED));

@@ -3,9 +3,9 @@
 //! `86d573f2631b0162d3cca5e257217eaf530fdcba`) plus unit coverage for the
 //! behaviours it does not reach.
 
-use cloudllm_dht::announce_flags::AnnounceFlags;
-use cloudllm_dht::bloom_filter::{count_zero_bits, hash_address, BloomFilter};
-use cloudllm_dht::Sha1Hash;
+use frostwire_dht::announce_flags::AnnounceFlags;
+use frostwire_dht::bloom_filter::{count_zero_bits, hash_address, BloomFilter};
+use frostwire_dht::Sha1Hash;
 
 fn to_hex(b: &[u8]) -> String {
     b.iter().map(|x| format!("{x:02x}")).collect()

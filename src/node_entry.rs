@@ -48,8 +48,8 @@ pub const NEVER_PINGED: u8 = 0xff;
 /// # Examples
 ///
 /// ```
-/// use cloudllm_dht::node_entry::NodeEntry;
-/// use cloudllm_dht::Sha1Hash;
+/// use frostwire_dht::node_entry::NodeEntry;
+/// use frostwire_dht::Sha1Hash;
 ///
 /// let ep = "4.4.4.4:6881".parse().unwrap();
 /// let heard = NodeEntry::new(Sha1Hash::MAX, ep, 0xffff, false);
@@ -144,7 +144,7 @@ impl NodeEntry {
     /// # Examples
     ///
     /// ```
-    /// use cloudllm_dht::node_entry::NodeEntry;
+    /// use frostwire_dht::node_entry::NodeEntry;
     ///
     /// let mut e = NodeEntry::unknown_id("1.2.3.4:5".parse().unwrap());
     /// e.update_rtt(90);
@@ -259,8 +259,8 @@ impl NodeEntry {
     /// # Examples
     ///
     /// ```
-    /// use cloudllm_dht::node_entry::NodeEntry;
-    /// use cloudllm_dht::Sha1Hash;
+    /// use frostwire_dht::node_entry::NodeEntry;
+    /// use frostwire_dht::Sha1Hash;
     ///
     /// let ep = "4.4.4.4:6881".parse().unwrap();
     /// let mut fast = NodeEntry::new(Sha1Hash::MAX, ep, 5, true);

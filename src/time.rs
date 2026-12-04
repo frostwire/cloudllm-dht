@@ -17,7 +17,7 @@ use std::time::Duration;
 /// # Examples
 ///
 /// ```
-/// use cloudllm_dht::time::Time;
+/// use frostwire_dht::time::Time;
 /// use std::time::Duration;
 ///
 /// let t = Time::ZERO + Duration::from_secs(5);
@@ -82,7 +82,7 @@ pub trait Clock {
 /// # Examples
 ///
 /// ```
-/// use cloudllm_dht::time::{Clock, ManualClock};
+/// use frostwire_dht::time::{Clock, ManualClock};
 /// use std::time::Duration;
 ///
 /// let c = ManualClock::new();

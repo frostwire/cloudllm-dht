@@ -18,7 +18,7 @@
 /// # Examples
 ///
 /// ```
-/// use cloudllm_dht::node::counters::NodeCounters;
+/// use frostwire_dht::node::counters::NodeCounters;
 ///
 /// let mut a = NodeCounters::default();
 /// a.ping_in += 1;

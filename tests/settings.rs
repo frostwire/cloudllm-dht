@@ -2,8 +2,8 @@
 //! (`read_dht_settings` / `save_dht_settings`, RC_2_1,
 //! `86d573f2631b0162d3cca5e257217eaf530fdcba`).
 
-use cloudllm_dht::bencode::decode;
-use cloudllm_dht::settings::{read_dht_settings, save_dht_settings, DhtSettings};
+use frostwire_dht::bencode::decode;
+use frostwire_dht::settings::{read_dht_settings, save_dht_settings, DhtSettings};
 
 /// The defaults are exactly libtorrent's.
 #[test]

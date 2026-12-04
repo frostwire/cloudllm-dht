@@ -6,15 +6,15 @@
 use std::collections::BTreeSet;
 use std::time::Duration;
 
-use cloudllm_dht::bencode::{decode, Entry};
-use cloudllm_dht::rng::{Rng, SystemRng, TestRng};
-use cloudllm_dht::testing::{
+use frostwire_dht::bencode::{decode, Entry};
+use frostwire_dht::rng::{Rng, SystemRng, TestRng};
+use frostwire_dht::testing::{
     add_and_replace, build_query, build_response, ep, rand_v4, rand_v6, test_keypair, to_hash,
     write_peers, Encoded, MockSocket, MsgArgs,
 };
-use cloudllm_dht::time::{Clock, ManualClock, SystemClock, Time};
-use cloudllm_dht::transport::Transport;
-use cloudllm_dht::types::{PublicKey, SecretKey, SequenceNumber};
+use frostwire_dht::time::{Clock, ManualClock, SystemClock, Time};
+use frostwire_dht::transport::Transport;
+use frostwire_dht::types::{PublicKey, SecretKey, SequenceNumber};
 
 /// The mock socket records packets per destination and `take_packet`
 /// removes the first for that endpoint (libtorrent `find_packet` + erase).
@@ -175,7 +175,7 @@ fn test_write_peers() {
 fn test_rand_addresses_are_public() {
     let mut rng = TestRng::new(8);
     for _ in 0..1000 {
-        assert!(!cloudllm_dht::net::is_local(rand_v4(&mut rng)));
+        assert!(!frostwire_dht::net::is_local(rand_v4(&mut rng)));
         assert!(rand_v6(&mut rng).is_ipv6());
     }
 }

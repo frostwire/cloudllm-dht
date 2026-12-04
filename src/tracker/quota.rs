@@ -29,8 +29,8 @@ const BURST_SECONDS: i64 = 3;
 /// # Examples
 ///
 /// ```
-/// use cloudllm_dht::time::Time;
-/// use cloudllm_dht::tracker::quota::SendQuota;
+/// use frostwire_dht::time::Time;
+/// use frostwire_dht::tracker::quota::SendQuota;
 /// use std::time::Duration;
 ///
 /// let t0 = Time::ZERO + Duration::from_secs(100);

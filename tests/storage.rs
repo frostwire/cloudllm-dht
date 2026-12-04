@@ -11,16 +11,16 @@ use std::collections::BTreeSet;
 use std::net::{IpAddr, SocketAddr};
 use std::time::Duration;
 
-use cloudllm_dht::bencode::Entry;
-use cloudllm_dht::bloom_filter::{hash_address, BloomFilter};
-use cloudllm_dht::node_id::min_distance_exp;
-use cloudllm_dht::rng::{Rng, TestRng};
-use cloudllm_dht::settings::DhtSettings;
-use cloudllm_dht::storage::{DefaultStorage, DhtStorage, StorageCounters};
-use cloudllm_dht::testing::{addr4, ep, rand_v4, to_hash};
-use cloudllm_dht::time::{Clock, ManualClock};
-use cloudllm_dht::types::{PublicKey, SequenceNumber, Signature};
-use cloudllm_dht::Sha1Hash;
+use frostwire_dht::bencode::Entry;
+use frostwire_dht::bloom_filter::{hash_address, BloomFilter};
+use frostwire_dht::node_id::min_distance_exp;
+use frostwire_dht::rng::{Rng, TestRng};
+use frostwire_dht::settings::DhtSettings;
+use frostwire_dht::storage::{DefaultStorage, DhtStorage, StorageCounters};
+use frostwire_dht::testing::{addr4, ep, rand_v4, to_hash};
+use frostwire_dht::time::{Clock, ManualClock};
+use frostwire_dht::types::{PublicKey, SequenceNumber, Signature};
+use frostwire_dht::Sha1Hash;
 
 /// `test_settings()` of the C++ file: two torrents, two items, a two hour
 /// item lifetime.
@@ -241,7 +241,7 @@ impl DhtStorage for CustomStorage {
     fn get_infohashes_sample(&mut self, item: &mut Entry) -> usize {
         self.inner.get_infohashes_sample(item)
     }
-    fn tick(&mut self, now: cloudllm_dht::time::Time) {
+    fn tick(&mut self, now: frostwire_dht::time::Time) {
         self.inner.tick(now);
     }
     fn counters(&self) -> StorageCounters {
@@ -303,7 +303,7 @@ fn stored_v6_peers(s: &DefaultStorage, ih: &Sha1Hash) -> Vec<SocketAddr> {
         .map(|e| {
             let b = e.as_bytes().unwrap();
             assert_eq!(b.len(), 18);
-            cloudllm_dht::net::read_endpoint(cloudllm_dht::net::Protocol::V6, b).unwrap()
+            frostwire_dht::net::read_endpoint(frostwire_dht::net::Protocol::V6, b).unwrap()
         })
         .collect()
 }

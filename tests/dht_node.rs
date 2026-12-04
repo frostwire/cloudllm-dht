@@ -4,10 +4,10 @@
 
 mod node_support;
 
-use cloudllm_dht::bencode::NodeKind;
-use cloudllm_dht::msg::{verify_message, KeyDesc, KeyFlags};
-use cloudllm_dht::testing::{ep, rand_v4, rand_v6, MsgArgs};
-use cloudllm_dht::Sha1Hash;
+use frostwire_dht::bencode::NodeKind;
+use frostwire_dht::msg::{verify_message, KeyDesc, KeyFlags};
+use frostwire_dht::testing::{ep, rand_v4, rand_v6, MsgArgs};
+use frostwire_dht::Sha1Hash;
 use node_support::Fixture;
 
 const fn kd(name: &'static str, kind: Option<NodeKind>, size: usize, flags: KeyFlags) -> KeyDesc {
@@ -24,8 +24,8 @@ const ERR_DESC: [KeyDesc; 2] = [
 /// transaction id and the node's ID.
 #[test]
 fn test_ping() {
-    let mut rng = cloudllm_dht::rng::TestRng::new(1);
-    let mut t = Fixture::new(cloudllm_dht::testing::ep(
+    let mut rng = frostwire_dht::rng::TestRng::new(1);
+    let mut t = Fixture::new(frostwire_dht::testing::ep(
         &rand_v4(&mut rng).to_string(),
         20,
     ));
@@ -47,7 +47,7 @@ fn test_ping() {
 /// answered with an error naming the missing key.
 #[test]
 fn test_invalid_message() {
-    let mut rng = cloudllm_dht::rng::TestRng::new(2);
+    let mut rng = frostwire_dht::rng::TestRng::new(2);
     let mut t = Fixture::new(ep(&rand_v4(&mut rng).to_string(), 20));
     let response = t.request("find_node", &MsgArgs::new()).expect("a response");
     let m = response.node();
@@ -64,7 +64,7 @@ const IH: Sha1Hash = Sha1Hash(*b"01010101010101010101");
 /// token and the matching `announce_peer` is accepted.
 #[test]
 fn test_get_peers_announce() {
-    let mut rng = cloudllm_dht::rng::TestRng::new(3);
+    let mut rng = frostwire_dht::rng::TestRng::new(3);
     let mut t = Fixture::new(ep(&rand_v4(&mut rng).to_string(), 20));
     let response = t
         .request("get_peers", &MsgArgs::new().info_hash(&IH))
@@ -102,7 +102,7 @@ fn test_get_peers_announce() {
 
 /// Shared body of `id_enforcement_v4/v6` (`test_id_enforcement`).
 fn id_enforcement(v6: bool) {
-    let mut rng = cloudllm_dht::rng::TestRng::new(4);
+    let mut rng = frostwire_dht::rng::TestRng::new(4);
     let rand_addr = if v6 {
         rand_v6(&mut rng)
     } else {
@@ -115,14 +115,14 @@ fn id_enforcement(v6: bool) {
     let (source, mut nid, valid_first) = if v6 {
         (
             ep("2001:b829:2123:be84:e16c:d6ae:5290:49f1", 1),
-            cloudllm_dht::testing::to_hash("0a8ad123be84e16cd6ae529049f1f1bbe9ebb304"),
+            frostwire_dht::testing::to_hash("0a8ad123be84e16cd6ae529049f1f1bbe9ebb304"),
             0x0a,
         )
     } else {
         // one of the test vectors from http://libtorrent.org/dht_sec.html
         (
             ep("124.31.75.21", 1),
-            cloudllm_dht::testing::to_hash("5fbfbff10c5d6a4ec8a88e4c6ab4c28b95eee401"),
+            frostwire_dht::testing::to_hash("5fbfbff10c5d6a4ec8a88e4c6ab4c28b95eee401"),
             0x5f,
         )
     };
@@ -173,14 +173,14 @@ fn test_id_enforcement_v6() {
 /// than the node's own is ignored.
 #[test]
 fn test_multi_home() {
-    let mut rng = cloudllm_dht::rng::TestRng::new(5);
+    let mut rng = frostwire_dht::rng::TestRng::new(5);
     let mut t = Fixture::new(ep(&rand_v4(&mut rng).to_string(), 20));
-    let entry = cloudllm_dht::testing::build_query("ping", &MsgArgs::new(), "10", &mut rng);
+    let entry = frostwire_dht::testing::build_query("ping", &MsgArgs::new(), "10", &mut rng);
     t.deliver_on(
         t.source,
         &entry.encode(),
         false,
-        &cloudllm_dht::node::query::NoForeignTables,
+        &frostwire_dht::node::query::NoForeignTables,
     );
     assert!(t.sock.sent.is_empty());
 }
@@ -189,14 +189,14 @@ fn test_multi_home() {
 /// node re-derives its ID and answers with the new one.
 #[test]
 fn test_node_set_id() {
-    let mut rng = cloudllm_dht::rng::TestRng::new(6);
+    let mut rng = frostwire_dht::rng::TestRng::new(6);
     let mut t = Fixture::new(ep(&rand_v4(&mut rng).to_string(), 20));
     let old_nid = t.node.nid();
-    let external = cloudllm_dht::testing::addr4("237.0.0.1");
+    let external = frostwire_dht::testing::addr4("237.0.0.1");
     let changed = t.with_env(|node, env| node.update_node_id(env, external));
     assert!(changed);
     assert_ne!(old_nid, t.node.nid());
-    assert!(cloudllm_dht::node_id::verify_id(&t.node.nid(), external));
+    assert!(frostwire_dht::node_id::verify_id(&t.node.nid(), external));
     // already valid for that address: nothing changes
     let again = t.with_env(|node, env| node.update_node_id(env, external));
     assert!(!again);
@@ -242,13 +242,13 @@ fn test_read_only_node_off_learns_sender() {
 #[test]
 fn test_ro_sender_not_added_to_table() {
     let mut t = Fixture::new(ep("10.0.0.1", 20));
-    let mut entry = cloudllm_dht::testing::build_query(
+    let mut entry = frostwire_dht::testing::build_query(
         "ping",
         &MsgArgs::new(),
         "10",
-        &mut cloudllm_dht::rng::TestRng::new(9),
+        &mut frostwire_dht::rng::TestRng::new(9),
     );
-    entry.set("ro", cloudllm_dht::bencode::Entry::Int(1));
+    entry.set("ro", frostwire_dht::bencode::Entry::Int(1));
     t.deliver(t.source, &entry.encode());
     assert!(t.sock.take_packet(t.source).is_some());
     assert_eq!(t.node.size().1, 0);
@@ -260,10 +260,10 @@ fn test_ro_sender_not_added_to_table() {
 /// both lists.
 #[test]
 fn test_dht_dual_stack() {
-    use cloudllm_dht::net::{read_nodes, Protocol};
+    use frostwire_dht::net::{read_nodes, Protocol};
     let mut f4 = Fixture::new(ep("10.0.0.1", 20));
     let mut f6 = Fixture::new(ep("10::1", 20));
-    let id = cloudllm_dht::testing::to_hash("3123456789abcdef01232456789abcdef0123456");
+    let id = frostwire_dht::testing::to_hash("3123456789abcdef01232456789abcdef0123456");
     let now = f4.now();
     f4.node
         .table_mut()
@@ -364,7 +364,7 @@ fn test_want_for_unserved_family_is_skipped() {
 }
 
 /// The `[code, text]` of an error response, or `None` for a success.
-fn error_of(e: &cloudllm_dht::testing::Encoded) -> Option<(i64, String)> {
+fn error_of(e: &frostwire_dht::testing::Encoded) -> Option<(i64, String)> {
     let m = e.node();
     if m.dict_find_string_value(b"y", b"") != b"e" {
         return None;
@@ -440,20 +440,20 @@ fn test_announce_port_validation_and_implied_port() {
 
     // implied_port makes the stored port the source port, so an otherwise
     // invalid explicit port no longer matters
-    let mut entry = cloudllm_dht::testing::build_query(
+    let mut entry = frostwire_dht::testing::build_query(
         "announce_peer",
         &MsgArgs::new().info_hash(&IH).token(&token).port(99_999),
         "10",
-        &mut cloudllm_dht::rng::TestRng::new(1),
+        &mut frostwire_dht::rng::TestRng::new(1),
     );
     entry.set("a", {
         let mut a = entry.get("a").cloned().expect("a");
-        a.set("implied_port", cloudllm_dht::bencode::Entry::Int(1));
+        a.set("implied_port", frostwire_dht::bencode::Entry::Int(1));
         a
     });
     t.deliver(t.source, &entry.encode());
     let r = t.sock.take_packet(t.source).expect("a response");
-    assert_eq!(r.get("y"), Some(&cloudllm_dht::bencode::Entry::from("r")));
+    assert_eq!(r.get("y"), Some(&frostwire_dht::bencode::Entry::from("r")));
 }
 
 /// Queries the node does not know are treated as `find_node` when they
@@ -499,7 +499,7 @@ fn test_garbage_is_not_answered_but_missing_id_is_an_error() {
     t.deliver(t.source, b"d1:ade1:q4:ping1:t2:aa1:y1:qe");
     let r = t.sock.take_packet(t.source).expect("an error response");
     assert_eq!(
-        error_of(&cloudllm_dht::testing::Encoded::from_entry(&r)),
+        error_of(&frostwire_dht::testing::Encoded::from_entry(&r)),
         Some((203, "missing 'id' key".to_owned()))
     );
 }
@@ -572,7 +572,7 @@ fn test_request_hook_can_answer() {
 /// arrives on the node's own socket.
 #[test]
 fn test_notification_events() {
-    use cloudllm_dht::events::Event;
+    use frostwire_dht::events::Event;
     let mut t = Fixture::new(ep("10.0.0.1", 20));
     let token = token_for(&mut t, &IH);
     t.request(
@@ -589,12 +589,12 @@ fn test_notification_events() {
         .any(|e| matches!(e, Event::IncomingAnnounce { port: 7, .. })));
 
     // a response claiming our address, own socket vs. other socket
-    let mut resp = cloudllm_dht::bencode::Entry::dict();
+    let mut resp = frostwire_dht::bencode::Entry::dict();
     resp.set("y", "r")
         .set("t", "zz")
         .set("ip", vec![1, 2, 3, 4, 0, 80]);
     resp.set("r", {
-        let mut r = cloudllm_dht::bencode::Entry::dict();
+        let mut r = frostwire_dht::bencode::Entry::dict();
         r.set("id", [7u8; 20]);
         r
     });
@@ -602,24 +602,24 @@ fn test_notification_events() {
         ep("5.5.5.5", 1),
         &resp.encode(),
         false,
-        &cloudllm_dht::node::query::NoForeignTables,
+        &frostwire_dht::node::query::NoForeignTables,
     );
     assert!(t.drain_events().is_empty());
     t.deliver(ep("5.5.5.5", 1), &resp.encode());
     let ev = t.drain_events();
     assert!(ev.iter().any(|e| matches!(e,
         Event::ExternalAddress { addr, source }
-            if *addr == cloudllm_dht::testing::addr4("1.2.3.4")
-            && *source == cloudllm_dht::testing::addr4("5.5.5.5"))));
+            if *addr == frostwire_dht::testing::addr4("1.2.3.4")
+            && *source == frostwire_dht::testing::addr4("5.5.5.5"))));
 }
 
 /// Shared body of `scrape_v4/v6` (`test_scrape`): announce from 100 random
 /// IPs, 50 downloaders and 50 seeds, then check the BEP 33 bloom filters
 /// estimate both populations.
 fn scrape(v6: bool) {
-    use cloudllm_dht::bloom_filter::BloomFilter;
-    let mut rng = cloudllm_dht::rng::TestRng::new(7);
-    let pick = |rng: &mut cloudllm_dht::rng::TestRng| if v6 { rand_v6(rng) } else { rand_v4(rng) };
+    use frostwire_dht::bloom_filter::BloomFilter;
+    let mut rng = frostwire_dht::rng::TestRng::new(7);
+    let pick = |rng: &mut frostwire_dht::rng::TestRng| if v6 { rand_v6(rng) } else { rand_v4(rng) };
     let mut t = Fixture::new(ep(&pick(&mut rng).to_string(), 20));
     for i in 0..100 {
         let source = ep(&pick(&mut rng).to_string(), 6000);
@@ -670,11 +670,11 @@ mod put {
     //! Ports `TEST_CASE(put_v4)` / `put_v6` (`test_put`).
 
     use super::*;
-    use cloudllm_dht::bencode::Entry;
-    use cloudllm_dht::ed25519::{create_keypair, create_seed};
-    use cloudllm_dht::item::{item_target_id, sign_mutable_item, verify_mutable_item};
-    use cloudllm_dht::rng::{Rng, TestRng};
-    use cloudllm_dht::types::SequenceNumber;
+    use frostwire_dht::bencode::Entry;
+    use frostwire_dht::ed25519::{create_keypair, create_seed};
+    use frostwire_dht::item::{item_target_id, sign_mutable_item, verify_mutable_item};
+    use frostwire_dht::rng::{Rng, TestRng};
+    use frostwire_dht::types::SequenceNumber;
 
     /// `announce_item`: a dictionary and its SHA-1 target.
     struct AnnounceItem {
@@ -698,7 +698,7 @@ mod put {
         }
     }
 
-    fn token_of(r: &cloudllm_dht::testing::Encoded) -> Vec<u8> {
+    fn token_of(r: &frostwire_dht::testing::Encoded) -> Vec<u8> {
         let m = r.node();
         m.dict_find_dict(b"r")
             .expect("get response has r")
@@ -728,7 +728,7 @@ mod put {
                 assert_eq!(r.node().dict_find_string_value(b"y", b""), b"r");
                 // the response tells the requester its address
                 let mut ip = Vec::new();
-                cloudllm_dht::net::write_endpoint(from, &mut ip);
+                frostwire_dht::net::write_endpoint(from, &mut ip);
                 assert_eq!(r.node().dict_find_string_value(b"ip", b""), &ip[..]);
                 let token = token_of(&r);
                 let r = t
@@ -783,7 +783,7 @@ mod put {
         }
     }
 
-    fn error_code(r: &cloudllm_dht::testing::Encoded) -> Option<i64> {
+    fn error_code(r: &frostwire_dht::testing::Encoded) -> Option<i64> {
         let m = r.node();
         (m.dict_find_string_value(b"y", b"") == b"e").then(|| {
             m.dict_find_list(b"e")
@@ -892,12 +892,12 @@ mod put_errors {
     //! for the libtorrent defects found while porting.
 
     use super::*;
-    use cloudllm_dht::bencode::Entry;
-    use cloudllm_dht::ed25519::{create_keypair, create_seed};
-    use cloudllm_dht::item::{item_target_id, sign_mutable_item};
-    use cloudllm_dht::rng::TestRng;
-    use cloudllm_dht::testing::Encoded;
-    use cloudllm_dht::types::SequenceNumber;
+    use frostwire_dht::bencode::Entry;
+    use frostwire_dht::ed25519::{create_keypair, create_seed};
+    use frostwire_dht::item::{item_target_id, sign_mutable_item};
+    use frostwire_dht::rng::TestRng;
+    use frostwire_dht::testing::Encoded;
+    use frostwire_dht::types::SequenceNumber;
 
     fn get_token(t: &mut Fixture, target: &Sha1Hash) -> Vec<u8> {
         let r = t
@@ -1132,7 +1132,9 @@ mod ip_filter {
     use std::sync::Arc;
 
     fn block_4444() -> Option<Arc<dyn Fn(std::net::IpAddr) -> bool + Send + Sync>> {
-        Some(Arc::new(|ip| ip == cloudllm_dht::testing::addr4("4.4.4.4")))
+        Some(Arc::new(|ip| {
+            ip == frostwire_dht::testing::addr4("4.4.4.4")
+        }))
     }
 
     /// Ports `TEST_CASE(dht_ip_filter)` at node level: a query from a

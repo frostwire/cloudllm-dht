@@ -95,8 +95,8 @@ impl Transport for MockSocket {
 /// # Examples
 ///
 /// ```
-/// use cloudllm_dht::bencode::Entry;
-/// use cloudllm_dht::testing::Encoded;
+/// use frostwire_dht::bencode::Entry;
+/// use frostwire_dht::testing::Encoded;
 ///
 /// let mut e = Entry::dict();
 /// e.set("y", "r");

@@ -12,18 +12,18 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-use cloudllm_dht::bencode::{Entry, NodeKind};
-use cloudllm_dht::events::Event;
-use cloudllm_dht::item::{immutable_item_target_id, item_target_id, sign_mutable_item, Item};
-use cloudllm_dht::msg::{verify_message, KeyDesc, KeyFlags};
-use cloudllm_dht::net::{write_nodes, Protocol};
-use cloudllm_dht::node_id::NodeId;
-use cloudllm_dht::rng::Rng;
-use cloudllm_dht::testing::{ep, rand_v4, rand_v6, test_keypair, to_hash, Encoded, MsgArgs};
-use cloudllm_dht::traversal::get_item::{get_immutable, get_mutable};
-use cloudllm_dht::traversal::put_data::{put_immutable, put_mutable};
-use cloudllm_dht::types::SequenceNumber;
-use cloudllm_dht::Sha1Hash;
+use frostwire_dht::bencode::{Entry, NodeKind};
+use frostwire_dht::events::Event;
+use frostwire_dht::item::{immutable_item_target_id, item_target_id, sign_mutable_item, Item};
+use frostwire_dht::msg::{verify_message, KeyDesc, KeyFlags};
+use frostwire_dht::net::{write_nodes, Protocol};
+use frostwire_dht::node_id::NodeId;
+use frostwire_dht::rng::Rng;
+use frostwire_dht::testing::{ep, rand_v4, rand_v6, test_keypair, to_hash, Encoded, MsgArgs};
+use frostwire_dht::traversal::get_item::{get_immutable, get_mutable};
+use frostwire_dht::traversal::put_data::{put_immutable, put_mutable};
+use frostwire_dht::types::SequenceNumber;
+use frostwire_dht::Sha1Hash;
 
 use common::World;
 
@@ -401,7 +401,7 @@ fn test_mutable_get_rejects_forged_answers() {
             "key of another item",
             MsgArgs::new()
                 .value(ent.clone())
-                .key(&cloudllm_dht::types::PublicKey([9; 32]))
+                .key(&frostwire_dht::types::PublicKey([9; 32]))
                 .sig(&good_sig)
                 .seq(SequenceNumber(1)),
             false,

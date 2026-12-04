@@ -179,7 +179,7 @@ impl ErrorCode {
 /// # Examples
 ///
 /// ```
-/// use cloudllm_dht::msg::{error_entry, ErrorCode};
+/// use frostwire_dht::msg::{error_entry, ErrorCode};
 ///
 /// let e = error_entry(ErrorCode::Protocol, "invalid token");
 /// assert_eq!(e.encode(), b"d1:eli203e13:invalid tokene1:y1:ee".to_vec());
@@ -298,8 +298,8 @@ pub enum VerifyError {
 /// # Examples
 ///
 /// ```
-/// use cloudllm_dht::bencode::{decode, NodeKind};
-/// use cloudllm_dht::msg::{verify_message, KeyDesc, KeyFlags};
+/// use frostwire_dht::bencode::{decode, NodeKind};
+/// use frostwire_dht::msg::{verify_message, KeyDesc, KeyFlags};
 ///
 /// let desc = [KeyDesc::new("A", Some(NodeKind::Str), 4, KeyFlags::NONE)];
 /// let m = decode(b"d1:A4:teste").unwrap();

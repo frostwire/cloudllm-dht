@@ -8,17 +8,17 @@ mod common;
 
 use std::time::Duration;
 
-use cloudllm_dht::bencode::Entry;
-use cloudllm_dht::net::Protocol;
-use cloudllm_dht::node_id::NodeId;
-use cloudllm_dht::observer::{
+use frostwire_dht::bencode::Entry;
+use frostwire_dht::net::Protocol;
+use frostwire_dht::node_id::NodeId;
+use frostwire_dht::observer::{
     Observer, ObserverFlags, ObserverId, ObserverKind, Observers, TraversalId,
 };
-use cloudllm_dht::rng::Rng;
-use cloudllm_dht::rpc_manager::{Incoming, MIN_TICK, SHORT_TIMEOUT, TIMEOUT};
-use cloudllm_dht::testing::{build_response, ep, Encoded, MsgArgs};
-use cloudllm_dht::time::Time;
-use cloudllm_dht::Sha1Hash;
+use frostwire_dht::rng::Rng;
+use frostwire_dht::rpc_manager::{Incoming, MIN_TICK, SHORT_TIMEOUT, TIMEOUT};
+use frostwire_dht::testing::{build_response, ep, Encoded, MsgArgs};
+use frostwire_dht::time::Time;
+use frostwire_dht::Sha1Hash;
 
 use common::World;
 
@@ -204,7 +204,7 @@ fn test_invoke_adds_want_for_foreign_family() {
 #[test]
 fn test_invoke_failure_tracks_nothing() {
     struct Refuse;
-    impl cloudllm_dht::transport::Transport for Refuse {
+    impl frostwire_dht::transport::Transport for Refuse {
         fn has_quota(&mut self) -> bool {
             false
         }
@@ -215,7 +215,7 @@ fn test_invoke_failure_tracks_nothing() {
     let mut w = World::v4();
     let target = ep("10.0.0.2", 6881);
     let mut refuse = Refuse;
-    let mut ctx = cloudllm_dht::ctx::NodeCtx::new(
+    let mut ctx = frostwire_dht::ctx::NodeCtx::new(
         w.now,
         w.id,
         w.protocol,
@@ -238,7 +238,7 @@ fn test_invoke_failure_tracks_nothing() {
 #[test]
 fn test_transaction_id_collision_is_resolved_by_endpoint() {
     struct Constant;
-    impl cloudllm_dht::rng::Rng for Constant {
+    impl frostwire_dht::rng::Rng for Constant {
         fn fill_bytes(&mut self, dest: &mut [u8]) {
             dest.fill(0x7f);
         }
@@ -252,7 +252,7 @@ fn test_transaction_id_collision_is_resolved_by_endpoint() {
     let mut w = World::v4();
     let (a, b) = (ep("10.0.0.1", 1), ep("10.0.0.2", 2));
     let mut rng = Constant;
-    let mut ctx = cloudllm_dht::ctx::NodeCtx::new(
+    let mut ctx = frostwire_dht::ctx::NodeCtx::new(
         w.now,
         w.id,
         w.protocol,
@@ -464,7 +464,7 @@ fn test_ping_reply_reports_listed_nodes() {
     });
     let packet = w.sock.sent[0].1.clone();
     let listed = (Sha1Hash([0x77; 20]), ep("11.0.0.9", 99));
-    let packed = cloudllm_dht::net::write_nodes([(&listed.0, &listed.1)]);
+    let packed = frostwire_dht::net::write_nodes([(&listed.0, &listed.1)]);
     let sender = Sha1Hash([0x44; 20]);
     w.respond(&packet, target, &MsgArgs::new().nid(&sender).nodes(&packed));
     assert_eq!(w.table.heard, vec![listed]);

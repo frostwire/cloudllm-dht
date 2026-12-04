@@ -12,18 +12,18 @@
 use std::net::SocketAddr;
 use std::time::Duration;
 
-use cloudllm_dht::bencode::{Entry, Node};
-use cloudllm_dht::ctx::{NodeCtx, TableOps};
-use cloudllm_dht::events::Event;
-use cloudllm_dht::net::Protocol;
-use cloudllm_dht::node_id::{distance, IdSecret, NodeId};
-use cloudllm_dht::rng::TestRng;
-use cloudllm_dht::rpc_manager::RpcManager;
-use cloudllm_dht::settings::DhtSettings;
-use cloudllm_dht::testing::{build_response, Encoded, MockSocket, MsgArgs};
-use cloudllm_dht::time::Time;
-use cloudllm_dht::traversal::Traversals;
-use cloudllm_dht::Sha1Hash;
+use frostwire_dht::bencode::{Entry, Node};
+use frostwire_dht::ctx::{NodeCtx, TableOps};
+use frostwire_dht::events::Event;
+use frostwire_dht::net::Protocol;
+use frostwire_dht::node_id::{distance, IdSecret, NodeId};
+use frostwire_dht::rng::TestRng;
+use frostwire_dht::rpc_manager::RpcManager;
+use frostwire_dht::settings::DhtSettings;
+use frostwire_dht::testing::{build_response, Encoded, MockSocket, MsgArgs};
+use frostwire_dht::time::Time;
+use frostwire_dht::traversal::Traversals;
+use frostwire_dht::Sha1Hash;
 
 /// A routing table that remembers what it was told.
 #[derive(Debug, Default)]

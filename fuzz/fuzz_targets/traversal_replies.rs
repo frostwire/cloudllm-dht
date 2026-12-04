@@ -14,24 +14,24 @@
 use std::net::SocketAddr;
 use std::time::Duration;
 
-use cloudllm_dht::bencode::{decode, Entry};
-use cloudllm_dht::ctx::{NodeCtx, TableOps};
-use cloudllm_dht::net::Protocol;
-use cloudllm_dht::node_id::IdSecret;
-use cloudllm_dht::rng::TestRng;
-use cloudllm_dht::rpc_manager::RpcManager;
-use cloudllm_dht::settings::DhtSettings;
-use cloudllm_dht::testing::{test_keypair, MockSocket};
-use cloudllm_dht::time::Time;
-use cloudllm_dht::traversal::direct_request::direct_request;
-use cloudllm_dht::traversal::get_item::{get_immutable, get_mutable};
-use cloudllm_dht::traversal::get_peers::{announce, get_peers};
-use cloudllm_dht::traversal::put_data::put_mutable;
-use cloudllm_dht::traversal::refresh::bootstrap;
-use cloudllm_dht::traversal::sample_infohashes::sample_infohashes;
-use cloudllm_dht::traversal::Traversals;
-use cloudllm_dht::announce_flags::AnnounceFlags;
-use cloudllm_dht::Sha1Hash;
+use frostwire_dht::bencode::{decode, Entry};
+use frostwire_dht::ctx::{NodeCtx, TableOps};
+use frostwire_dht::net::Protocol;
+use frostwire_dht::node_id::IdSecret;
+use frostwire_dht::rng::TestRng;
+use frostwire_dht::rpc_manager::RpcManager;
+use frostwire_dht::settings::DhtSettings;
+use frostwire_dht::testing::{test_keypair, MockSocket};
+use frostwire_dht::time::Time;
+use frostwire_dht::traversal::direct_request::direct_request;
+use frostwire_dht::traversal::get_item::{get_immutable, get_mutable};
+use frostwire_dht::traversal::get_peers::{announce, get_peers};
+use frostwire_dht::traversal::put_data::put_mutable;
+use frostwire_dht::traversal::refresh::bootstrap;
+use frostwire_dht::traversal::sample_infohashes::sample_infohashes;
+use frostwire_dht::traversal::Traversals;
+use frostwire_dht::announce_flags::AnnounceFlags;
+use frostwire_dht::Sha1Hash;
 use libfuzzer_sys::fuzz_target;
 
 struct Table(Vec<(Sha1Hash, SocketAddr)>);
@@ -101,7 +101,7 @@ fuzz_target!(|data: &[u8]| {
                 pk,
                 b"",
                 Box::new(move |i| {
-                    if let Ok(n) = cloudllm_dht::item::Item::signed(
+                    if let Ok(n) = frostwire_dht::item::Item::signed(
                         Entry::from("v"),
                         b"",
                         i.seq().next(),

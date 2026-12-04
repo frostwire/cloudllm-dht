@@ -12,21 +12,21 @@
 use std::net::SocketAddr;
 use std::time::Duration;
 
-use cloudllm_dht::bencode::{decode, Node as BNode};
-use cloudllm_dht::events::Event;
-use cloudllm_dht::msg::Msg;
-use cloudllm_dht::net::Protocol;
-use cloudllm_dht::node::query::{ForeignTables, NoForeignTables, RequestHook};
-use cloudllm_dht::node::{Node, NodeEnv};
-use cloudllm_dht::node_entry::NodeEntry;
-use cloudllm_dht::node_id::NodeId;
-use cloudllm_dht::rng::TestRng;
-use cloudllm_dht::routing_table::{FindNodeOptions, RoutingTable};
-use cloudllm_dht::settings::DhtSettings;
-use cloudllm_dht::storage::{DefaultStorage, DhtStorage};
-use cloudllm_dht::testing::{build_query, Encoded, MockSocket, MsgArgs};
-use cloudllm_dht::time::{Clock, ManualClock, Time};
-use cloudllm_dht::Sha1Hash;
+use frostwire_dht::bencode::{decode, Node as BNode};
+use frostwire_dht::events::Event;
+use frostwire_dht::msg::Msg;
+use frostwire_dht::net::Protocol;
+use frostwire_dht::node::query::{ForeignTables, NoForeignTables, RequestHook};
+use frostwire_dht::node::{Node, NodeEnv};
+use frostwire_dht::node_entry::NodeEntry;
+use frostwire_dht::node_id::NodeId;
+use frostwire_dht::rng::TestRng;
+use frostwire_dht::routing_table::{FindNodeOptions, RoutingTable};
+use frostwire_dht::settings::DhtSettings;
+use frostwire_dht::storage::{DefaultStorage, DhtStorage};
+use frostwire_dht::testing::{build_query, Encoded, MockSocket, MsgArgs};
+use frostwire_dht::time::{Clock, ManualClock, Time};
+use frostwire_dht::Sha1Hash;
 
 /// The settings `test_dht.cpp::test_settings()` uses.
 pub fn test_settings() -> DhtSettings {
@@ -39,7 +39,7 @@ pub fn test_settings() -> DhtSettings {
 }
 
 /// A request hook as the fixture stores it.
-pub type TestHook = dyn FnMut(&str, &Msg<'_, '_>, &mut cloudllm_dht::bencode::Entry) -> bool;
+pub type TestHook = dyn FnMut(&str, &Msg<'_, '_>, &mut frostwire_dht::bencode::Entry) -> bool;
 
 /// One node plus everything it needs (libtorrent `dht_test_setup`).
 pub struct Fixture {

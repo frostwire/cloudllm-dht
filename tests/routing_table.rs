@@ -9,20 +9,20 @@ use std::net::{IpAddr, SocketAddr};
 use std::sync::Arc;
 use std::time::Duration;
 
-use cloudllm_dht::net::Protocol;
-use cloudllm_dht::node_entry::{NodeEntry, NEVER_PINGED};
-use cloudllm_dht::node_id::{
+use frostwire_dht::net::Protocol;
+use frostwire_dht::node_entry::{NodeEntry, NEVER_PINGED};
+use frostwire_dht::node_id::{
     compare_ref, distance_exp, generate_id_impl, generate_random_id, NodeId,
 };
-use cloudllm_dht::rng::{Rng, TestRng};
-use cloudllm_dht::routing_table::{
+use frostwire_dht::rng::{Rng, TestRng};
+use frostwire_dht::routing_table::{
     all_in_same_bucket, classify_prefix, compare_ip_cidr, mostly_verified_nodes, replace_node_impl,
     AddNodeStatus, FindNodeOptions, IpSet, RoutingTable, RoutingTableError,
 };
-use cloudllm_dht::settings::DhtSettings;
-use cloudllm_dht::testing::{add_and_replace, addr4, addr6, rand_v4, rand_v6, to_hash};
-use cloudllm_dht::time::Time;
-use cloudllm_dht::Sha1Hash;
+use frostwire_dht::settings::DhtSettings;
+use frostwire_dht::testing::{add_and_replace, addr4, addr6, rand_v4, rand_v6, to_hash};
+use frostwire_dht::time::Time;
+use frostwire_dht::Sha1Hash;
 
 type RandAddr = fn(&mut dyn Rng) -> IpAddr;
 
@@ -1794,7 +1794,7 @@ fn test_split_does_not_drop_a_new_bucket_holding_only_replacements() {
 /// table, failed nodes are included and the result is nearest first.
 #[test]
 fn test_table_ops_forwards_to_the_table() {
-    use cloudllm_dht::ctx::TableOps;
+    use frostwire_dht::ctx::TableOps;
     let mut real = v4_table(id_with(0x00, 0), 8, &plain_settings());
     let t: &mut dyn TableOps = &mut real;
     assert_eq!(t.bucket_size(), 8);

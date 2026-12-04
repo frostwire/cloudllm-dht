@@ -63,7 +63,7 @@ impl Rng for SystemRng {
 /// # Examples
 ///
 /// ```
-/// use cloudllm_dht::rng::{Rng, TestRng};
+/// use frostwire_dht::rng::{Rng, TestRng};
 /// let mut a = TestRng::new(7);
 /// let mut b = TestRng::new(7);
 /// assert_eq!(a.next_u32(), b.next_u32());

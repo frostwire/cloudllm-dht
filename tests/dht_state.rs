@@ -2,9 +2,9 @@
 //! `test/test_dht.cpp` (RC_2_1, `86d573f2631b0162d3cca5e257217eaf530fdcba`)
 //! and the loader's tolerance of hostile or old-format input.
 
-use cloudllm_dht::bencode::{decode, Entry};
-use cloudllm_dht::dht_state::{extract_node_ids, read_dht_state, save_dht_state, DhtState};
-use cloudllm_dht::testing::{ep, to_hash};
+use frostwire_dht::bencode::{decode, Entry};
+use frostwire_dht::dht_state::{extract_node_ids, read_dht_state, save_dht_state, DhtState};
+use frostwire_dht::testing::{ep, to_hash};
 
 fn load(bytes: &[u8]) -> DhtState {
     read_dht_state(&decode(bytes).unwrap())

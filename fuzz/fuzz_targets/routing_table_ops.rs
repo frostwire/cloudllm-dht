@@ -14,11 +14,11 @@ use std::net::{IpAddr, Ipv4Addr, Ipv6Addr, SocketAddr};
 use std::time::Duration;
 
 use arbitrary::Arbitrary;
-use cloudllm_dht::net::Protocol;
-use cloudllm_dht::routing_table::{FindNodeOptions, RoutingTable};
-use cloudllm_dht::settings::DhtSettings;
-use cloudllm_dht::time::Time;
-use cloudllm_dht::Sha1Hash;
+use frostwire_dht::net::Protocol;
+use frostwire_dht::routing_table::{FindNodeOptions, RoutingTable};
+use frostwire_dht::settings::DhtSettings;
+use frostwire_dht::time::Time;
+use frostwire_dht::Sha1Hash;
 use libfuzzer_sys::fuzz_target;
 
 /// A node ID built so that collisions and shared prefixes are common: the

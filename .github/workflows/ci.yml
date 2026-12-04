@@ -25,7 +25,7 @@ concurrency:
 
 jobs:
   verify:
-    # cloudllm_dht is portable Rust with no platform-specific code; Linux and
+    # frostwire_dht is portable Rust with no platform-specific code; Linux and
     # macOS are the platforms CI covers.
     # macOS uses the Intel image: hosted arm64 Mac runners are
     # capacity-constrained, and a job waiting for one is cancelled after 15

@@ -7,13 +7,13 @@
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-use cloudllm_dht::bencode::Entry;
-use cloudllm_dht::events::Event;
-use cloudllm_dht::rng::TestRng;
-use cloudllm_dht::settings::DhtSettings;
-use cloudllm_dht::testing::{addr4, ep};
-use cloudllm_dht::time::Time;
-use cloudllm_dht::tracker::{Dht, SocketErrorKind, SocketId};
+use frostwire_dht::bencode::Entry;
+use frostwire_dht::events::Event;
+use frostwire_dht::rng::TestRng;
+use frostwire_dht::settings::DhtSettings;
+use frostwire_dht::testing::{addr4, ep};
+use frostwire_dht::time::Time;
+use frostwire_dht::tracker::{Dht, SocketErrorKind, SocketId};
 
 const PING: &[u8] = b"d1:ad2:id20:aaaaaaaaaaaaaaaaaaaae1:q4:ping1:t2:aa1:y1:qe";
 
@@ -181,7 +181,7 @@ fn test_add_node_and_sample_infohashes_send_queries() {
     assert_eq!(sent[0].to, peer);
     assert!(contains(&sent[0].payload, b"9:get_peers"));
 
-    let op = dht.sample_infohashes(peer, cloudllm_dht::Sha1Hash::of(b"t"), now());
+    let op = dht.sample_infohashes(peer, frostwire_dht::Sha1Hash::of(b"t"), now());
     let sent: Vec<_> = std::iter::from_fn(|| dht.poll_transmit()).collect();
     assert_eq!(sent.len(), 1);
     assert!(contains(&sent[0].payload, b"sample_infohashes"));

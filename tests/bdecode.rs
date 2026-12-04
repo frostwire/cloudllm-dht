@@ -8,8 +8,8 @@
 //! Rust counterpart: nodes borrow the input and the borrow checker owns that
 //! contract.
 
-use cloudllm_dht::bencode::bdecode::{decode_lenient, parse_int};
-use cloudllm_dht::bencode::{
+use frostwire_dht::bencode::bdecode::{decode_lenient, parse_int};
+use frostwire_dht::bencode::{
     decode, decode_with_limits, BdecodeError, DecodeError, Entry, Node, NodeKind, MAX_BUFFER_SIZE,
 };
 

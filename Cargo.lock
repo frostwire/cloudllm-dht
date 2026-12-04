@@ -103,21 +103,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1c133bc6a41be0d194c306b5506d15e6feeea7b1d6604bd3f8310dfb2ca96486"
 
 [[package]]
-name = "cloudllm_dht"
-version = "0.1.0"
-dependencies = [
- "crc32c",
- "criterion",
- "curve25519-dalek",
- "ed25519-dalek",
- "getrandom",
- "sha1",
- "sha2",
- "thiserror",
- "tokio",
-]
-
-[[package]]
 name = "cpufeatures"
 version = "0.2.17"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -254,6 +239,21 @@ name = "fiat-crypto"
 version = "0.2.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "28dea519a9695b9977216879a3ebfddf92f1c08c05d984f8996aecd6ecdc811d"
+
+[[package]]
+name = "frostwire-dht"
+version = "0.1.0"
+dependencies = [
+ "crc32c",
+ "criterion",
+ "curve25519-dalek",
+ "ed25519-dalek",
+ "getrandom",
+ "sha1",
+ "sha2",
+ "thiserror",
+ "tokio",
+]
 
 [[package]]
 name = "generic-array"

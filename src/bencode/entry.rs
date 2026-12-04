@@ -24,7 +24,7 @@ use super::bdecode::{Node, NodeKind};
 /// # Examples
 ///
 /// ```
-/// use cloudllm_dht::bencode::Entry;
+/// use frostwire_dht::bencode::Entry;
 ///
 /// let mut e = Entry::dict();
 /// e.set("q", "ping");
@@ -149,7 +149,7 @@ impl Entry {
     /// # Examples
     ///
     /// ```
-    /// use cloudllm_dht::bencode::Entry;
+    /// use frostwire_dht::bencode::Entry;
     /// assert_eq!(Entry::Int(-3).encode(), b"i-3e".to_vec());
     /// assert_eq!(Entry::from("spam").encode(), b"4:spam".to_vec());
     /// ```

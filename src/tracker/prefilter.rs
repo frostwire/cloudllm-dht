@@ -29,7 +29,7 @@ pub const DARK_INTERNET_FIRST_OCTETS: [u8; 17] = [
 /// # Examples
 ///
 /// ```
-/// use cloudllm_dht::tracker::prefilter::plausible_dht_datagram;
+/// use frostwire_dht::tracker::prefilter::plausible_dht_datagram;
 /// assert!(plausible_dht_datagram(b"d1:y1:q1:q4:ping1:t2:aa1:ai1ee"));
 /// assert!(!plausible_dht_datagram(b"d1:ae"));
 /// assert!(!plausible_dht_datagram(b"x1:y1:q1:q4:ping1:t2:aa1:ai1ee"));
@@ -45,7 +45,7 @@ pub fn plausible_dht_datagram(buf: &[u8]) -> bool {
 /// # Examples
 ///
 /// ```
-/// use cloudllm_dht::tracker::prefilter::is_dark_internet;
+/// use frostwire_dht::tracker::prefilter::is_dark_internet;
 /// assert!(is_dark_internet("3.1.2.3".parse().unwrap()));
 /// assert!(!is_dark_internet("8.8.8.8".parse().unwrap()));
 /// assert!(!is_dark_internet("2001:db8::1".parse().unwrap()));

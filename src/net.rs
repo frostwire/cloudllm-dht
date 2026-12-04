@@ -88,7 +88,7 @@ pub struct NodeEndpoint {
 /// # Examples
 ///
 /// ```
-/// use cloudllm_dht::net::write_endpoint;
+/// use frostwire_dht::net::write_endpoint;
 ///
 /// let mut out = Vec::new();
 /// write_endpoint(&"1.2.3.4:6881".parse().unwrap(), &mut out);
@@ -132,8 +132,8 @@ pub fn read_node_endpoint(protocol: Protocol, b: &[u8]) -> Option<NodeEndpoint> 
 /// # Examples
 ///
 /// ```
-/// use cloudllm_dht::net::{read_nodes, write_nodes, Protocol};
-/// use cloudllm_dht::Sha1Hash;
+/// use frostwire_dht::net::{read_nodes, write_nodes, Protocol};
+/// use frostwire_dht::Sha1Hash;
 ///
 /// let id = Sha1Hash::MAX;
 /// let ep = "10.0.0.1:1".parse().unwrap();

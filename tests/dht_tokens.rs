@@ -4,9 +4,9 @@
 //! the token primitive; `get_peers_announce` in `test_dht.cpp` exercises it
 //! end to end (see `tests/dht_node.rs`).
 
-use cloudllm_dht::node::tokens::{WriteTokens, WRITE_TOKEN_SIZE};
-use cloudllm_dht::rng::TestRng;
-use cloudllm_dht::testing::{addr4, addr6, to_hash};
+use frostwire_dht::node::tokens::{WriteTokens, WRITE_TOKEN_SIZE};
+use frostwire_dht::rng::TestRng;
+use frostwire_dht::testing::{addr4, addr6, to_hash};
 
 /// A generated token verifies for the same address and target.
 #[test]
