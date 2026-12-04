@@ -5,7 +5,7 @@
 //! module-by-module status against libtorrent.
 
 #![forbid(unsafe_code)]
-#![warn(missing_docs)]
+#![deny(missing_docs)]
 
 pub mod announce_flags;
 pub mod bencode;
