@@ -1,5 +1,8 @@
 UNRELEASED
 
+  - ci: actions/checkout 7, actions/cache 6, actions/upload-artifact 7 (Node 24
+    runtimes; hosted runners only, no pull_request_target use).
+
   - build(deps): getrandom 0.4.3 (the fill API is unchanged; only used by the
     OS-backed RNG in src/rng.rs).
 
