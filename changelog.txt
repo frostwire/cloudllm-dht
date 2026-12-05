@@ -1,4 +1,4 @@
-UNRELEASED
+0.1.1 (2026-12-05)
 
   - ci: actions/checkout 7, actions/cache 6, actions/upload-artifact 7 (Node 24
     runtimes; hosted runners only, no pull_request_target use).
