@@ -66,16 +66,16 @@ is the interface between WP3 (owner) and WP2/WP4 (users); see PORTING.md.
 
 | Use                     | Crate                 | Notes |
 |-------------------------|-----------------------|-------|
-| BEP 44 signatures       | `curve25519-dalek` 4.x + `sha2` | the algorithms of libtorrent's ref10 code on dalek's group/scalar types; `ed25519-dalek` 2.x is a dev-dependency used as a differential oracle (below) |
-| SHA-1 (IDs, tokens, targets) | `sha1` 0.10       | libtorrent's `hasher` |
+| BEP 44 signatures       | `curve25519-dalek` 5.x + `sha2` 0.11 | the algorithms of libtorrent's ref10 code on dalek's group/scalar types; `ed25519-dalek` 3.x is a dev-dependency used as a differential oracle (below) |
+| SHA-1 (IDs, tokens, targets) | `sha1` 0.11       | libtorrent's `hasher` |
 | BEP 42 CRC32C           | `crc32c` 0.6          | hardware-accelerated; matches the BEP 42 vectors (tested) |
-| Randomness              | `getrandom` 0.3       | only inside `SystemRng` |
+| Randomness              | `getrandom` 0.4       | only inside `SystemRng` |
 
 **The Ed25519 key format.** libtorrent's `secret_key` is *64 bytes*: the
 SHA-512 expansion of a 32-byte seed with the scalar half clamped, not the
 seed. `ed25519_create_keypair(seed)` produces `(public_key, secret_key)`;
 `ed25519_sign(msg, pk, sk)` signs with the expanded key directly. In
-`ed25519-dalek` 2.x the equivalent is `hazmat::ExpandedSecretKey`
+`ed25519-dalek` 3.x the equivalent is `hazmat::ExpandedSecretKey`
 (`from_bytes(&[u8; 64])`) with `hazmat::raw_sign::<Sha512>(&esk, msg, &vk)`;
 verification is the ordinary `VerifyingKey::verify`. So:
 

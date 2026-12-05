@@ -1,5 +1,7 @@
 # frostwire-dht
 
+[![docs](https://docs.frostwire.com/badges/dht.svg)](https://docs.frostwire.com/dht/coverage/)
+
 The BitTorrent Mainline DHT as a **sans-IO Rust library**, ported from
 [libtorrent](https://github.com/arvidn/libtorrent)'s Kademlia implementation
 (branch `RC_2_1`).
@@ -107,3 +109,7 @@ libtorrent's copyright notice is retained in [LICENSE](LICENSE) next to
 C++ source is not vendored: this is a fresh Rust implementation following
 the same algorithms, with per-module provenance (libtorrent file and commit
 `86d573f2631b0162d3cca5e257217eaf530fdcba`) in each module's rustdoc.
+
+Documentation: [docs.frostwire.com/dht](https://docs.frostwire.com/dht/latest/)
+(adapted from libtorrent, BSD-3-Clause, (c) Arvid Norberg and contributors) and
+[docs.rs](https://docs.rs/frostwire-dht).
