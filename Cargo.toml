@@ -5,7 +5,6 @@ edition = "2021"
 description = "Mainline DHT (BEP 5, 32, 33, 42, 43, 44, 51) as a sans-IO Rust library, ported from libtorrent's Kademlia implementation."
 license = "BSD-3-Clause"
 repository = "https://github.com/frostwire/frostwire-dht"
-homepage = "https://github.com/frostwire/frostwire-dht"
 documentation = "https://docs.rs/frostwire-dht"
 readme = "README.md"
 keywords = ["dht", "kademlia", "bittorrent", "p2p", "bep44"]
@@ -24,17 +23,17 @@ tokio-driver = ["dep:tokio"]
 
 [dependencies]
 crc32c = "0.6"
-curve25519-dalek = "4"
+curve25519-dalek = "5"
 getrandom = "0.3"
-sha1 = "0.10"
-sha2 = "0.10"
+sha1 = "0.11"
+sha2 = "0.11"
 thiserror = "2"
 tokio = { version = "1", features = ["net", "time", "rt", "sync", "macros"], optional = true }
 
 [dev-dependencies]
 # Differential tests only: the production code uses curve25519-dalek directly so it can match libtorrent's
 # verification and signing edge cases exactly (see src/ed25519.rs).
-ed25519-dalek = { version = "2", default-features = false, features = ["hazmat"] }
+ed25519-dalek = { version = "3", default-features = false, features = ["hazmat"] }
 # Benchmarks (benches/): `cargo bench`.
 criterion = { version = "0.5", default-features = false, features = ["cargo_bench_support"] }
 

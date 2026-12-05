@@ -15,14 +15,10 @@ yanked = "deny"
 # Unmaintained crates are reported for every dependency, direct or transitive.
 unmaintained = "all"
 # Each ignore carries the advisory ID and the reason it cannot hurt us. Remove
-# an entry the day the dependency is upgraded past the advisory.
-ignore = [
-    # curve25519-dalek 4.1.3 (via ed25519-dalek, BEP 44 signatures): the bug is only in the
-    # AVX-512 backend, which needs nightly rustc and runtime avx512ifma; we build on stable,
-    # so the serial/AVX2 backends are used. No fixed release exists (affects up to 5.0.0).
-    # Remove the day a release past the advisory is out and we upgrade.
-    { id = "RUSTSEC-2026-0620", reason = "AVX-512 backend only; stable builds never use it" },
-]
+# an entry the day the dependency is upgraded past the advisory. None today:
+# RUSTSEC-2026-0620 (curve25519-dalek AVX-512 backend) was ignored until
+# curve25519-dalek 5.1.0, which is what we use now.
+ignore = []
 
 [licenses]
 version = 2

@@ -1,3 +1,12 @@
+UNRELEASED
+
+  - build(deps): move the cryptographic stack together to the digest 0.11
+    generation: curve25519-dalek 5.1.0, ed25519-dalek 3.0.0 (dev-dependency,
+    differential oracle), sha2 0.11 and sha1 0.11. Every libtorrent ed25519 test
+    vector and the node ID, token and BEP 42 tests pass unchanged, so key,
+    signature and hash byte formats are identical. curve25519-dalek 5.1.0
+    also fixes RUSTSEC-2026-0620, so the cargo-deny ignore for it is removed.
+
 0.1.0 (2026-11-07)
 
   - feat(tracker,driver): every queue of a Dht is bounded (64 queued puts per
