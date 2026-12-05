@@ -1,5 +1,8 @@
 UNRELEASED
 
+  - build(deps): getrandom 0.4.3 (the fill API is unchanged; only used by the
+    OS-backed RNG in src/rng.rs).
+
   - build(deps): move the cryptographic stack together to the digest 0.11
     generation: curve25519-dalek 5.1.0, ed25519-dalek 3.0.0 (dev-dependency,
     differential oracle), sha2 0.11 and sha1 0.11. Every libtorrent ed25519 test
